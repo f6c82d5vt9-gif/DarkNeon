@@ -1,18 +1,21 @@
 # Setup
 
 ## 스택
-- React + TypeScript + Tailwind (Make 기본). shadcn 등 UI 라이브러리 컴포넌트는 쓰지 않는다 (기본 라운드, 테두리, 카드가 규칙과 충돌). 아래 컴포넌트 규칙대로 직접 만든다.
+- React + TypeScript (Vite). UI 라이브러리 컴포넌트는 쓰지 않고 이 문서의 컴포넌트 규칙대로 직접 만든다. 스타일은 `styles/globals.css`의 CSS 변수와 클래스.
 - `@supabase/supabase-js` v2. 차트는 라이브러리 없이 SVG로 그린다.
 
 ## 파일 구조
 ```
 src/
-  product.ts        // PRODUCT 슬롯 + DEVICE_ID + SENSOR_MIN/MAX
+  product.ts        // PRODUCT, SPECS, STORY, PROCESS + DEVICE_ID + SENSOR_MIN/MAX + THEME_MIN_INTERVAL
   lib/supabase.ts   // createClient
   lib/device.ts     // connectSensor, disconnectSensor, setLedPower, loadPower
-  components/       // ProductHeader, ConnectionControl, PowerToggle, SensorMoon, SensorChart
-  App.tsx           // AppShell + state
-styles/globals.css  // styles.md 내용
+  components/       // SiteNav, Hero, SpecRow, LampLive, ConnectionControl, PowerToggle,
+                    // SensorChart, TiltDemo, Story, ProcessCards
+  App.tsx           // AppShell + state (테마 포함)
+styles/globals.css  // 디자인 토큰과 모든 스타일
+public/images/nemo/ // 제품 이미지 (AVIF)
+public/nemo-web/    // Unity 기울판 WebGL 빌드
 ```
 
 ## product.ts
@@ -74,4 +77,4 @@ loadPower(): Promise<boolean>;              // 앱 시작 시 device_state.led_o
 ```
 
 ### Supabase를 아직 연결하지 않았을 때
-URL이 `<project>`를 포함하면 **데모 모드**: 0.5초마다 가상 센서값(사인파)을 만들어 같은 콜백으로 흘려보낸다. 제품 설명 아래에 `t-caption` `--ink-muted`로 "데모 데이터로 표시 중" 한 줄 표시.
+URL이 `<project>`를 포함하면 **데모 모드**: 0.5초마다 가상 센서값(사인파)을 만들어 같은 콜백으로 흘려보낸다. 라이브 패널 설명 아래에 `t-caption` `--ink-muted`로 "지금은 데모 데이터로 표시 중입니다" 한 줄 표시.
