@@ -49,6 +49,7 @@ NEMO LIGHT는 알루미늄 프로파일 프레임에 아크릴 패널을 끼운 
 | 센서값 플롯 | SensorChart | 최근 60개 + realtime INSERT |
 | LED 전원 on/off | PowerToggle | `device_state.led_on` 업데이트 |
 | 센서 연결, 끊기 | ConnectionControl | realtime 채널 구독, 해제 |
+| 기울판 시뮬레이션 (Unity WebGL) | TiltDemo | 최신 센서값 → iframe postMessage, 충돌 횟수와 번쩍임 ← iframe |
 | 반응형 | AppShell | 768px 기준. 웹은 달 아래 컨트롤과 차트 2열 |
 | 제품 정보 | ProductHeader | `PRODUCT` |
 

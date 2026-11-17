@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no">
+  <title>NEMO LIGHT</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000000; overflow: hidden; }
+    #unity-canvas { width: 100%; height: 100%; display: block; background: #000000; touch-action: none; }
+    #loading {
+      position: fixed; inset: 0; display: flex; align-items: center; justify-content: center;
+      color: #9a9ea7; font: 12px Pretendard, -apple-system, "Apple SD Gothic Neo", sans-serif;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loading">불러오는 중 0%</div>
+  <script src="Build/nemo-web.loader.js"></script>
+  <script>
+    var loading = document.getElementById("loading");
+    createUnityInstance(document.getElementById("unity-canvas"), {
+      dataUrl: "Build/nemo-web.data.unityweb",
+      frameworkUrl: "Build/nemo-web.framework.js.unityweb",
+      codeUrl: "Build/nemo-web.wasm.unityweb",
+      streamingAssetsUrl: "StreamingAssets",
+      companyName: "DefaultCompany",
+      productName: "NEMO LIGHT",
+      productVersion: "0.1",
+      matchWebGLToCanvasSize: true,
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 2)
+    }, function (p) {
+      loading.textContent = "불러오는 중 " + Math.round(p * 100) + "%";
+    }).then(function (unity) {
+      loading.remove();
+      window.unityInstance = unity;
+      // 바깥 페이지(iframe 부모)에서 판 기울이기:
+      //   iframe.contentWindow.postMessage({ type: 'nemo-level', value: 0.8 }, '*')
+      //   iframe.contentWindow.postMessage({ type: 'nemo-auto', value: 1 }, '*')
+      window.addEventListener("message", function (e) {
+        var d = e.data;
+        if (!d || typeof d !== "object") return;
+        if (d.type === "nemo-level") unity.SendMessage("NemoWeb", "SetLevel", Number(d.value));
+        if (d.type === "nemo-auto")  unity.SendMessage("NemoWeb", "SetAuto", d.value ? 1 : 0);
+      });
+    }).catch(function (err) {
+      loading.textContent = "불러오지 못했습니다";
+      console.error(err);
+    });
+  </script>
+</body>
+</html>

@@ -10,6 +10,7 @@
   2. SensorMoon: 전체 폭, 화면 정가운데 (min-height 70vh)
   3. 컨트롤(ConnectionControl, PowerToggle 두 행, 행 사이 space-6)
   4. SensorChart
+  5. TiltDemo: 전체 폭, 컨트롤과 차트 아래 (모바일 space-8, 웹 space-12 간격)
 - 모바일: 1열, 섹션 사이 space-8
 - 웹: 3과 4를 나란히 (grid 1fr 2fr), 섹션 사이 space-12
 - viewport meta: `width=device-width, initial-scale=1`

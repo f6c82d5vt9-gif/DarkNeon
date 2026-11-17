@@ -4,6 +4,7 @@ import { PowerToggle } from "./components/PowerToggle"
 import { ProductHeader } from "./components/ProductHeader"
 import { SensorChart } from "./components/SensorChart"
 import { SensorMoon } from "./components/SensorMoon"
+import { TiltDemo } from "./components/TiltDemo"
 import {
   connectSensor,
   disconnectSensor,
@@ -64,6 +65,7 @@ export default function App() {
         </section>
         <SensorChart readings={readings} />
       </div>
+      <TiltDemo value={readings.at(-1)?.value} status={status} />
     </main>
   )
 }
