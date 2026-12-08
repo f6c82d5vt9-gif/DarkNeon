@@ -14,6 +14,7 @@ const LINKS = [
   { href: "#live", label: "라이브" },
   { href: "#simulation", label: "시뮬레이션" },
   { href: "#build", label: "제작" },
+  { href: "#/app", label: "조작 앱" },
 ]
 
 export function SiteNav({
