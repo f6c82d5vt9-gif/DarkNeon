@@ -659,7 +659,7 @@ function tick() {
 }
 setInterval(tick, 250);
 let toastT = 0;
-function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), 3200); }
+function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(toastT); toastT = setTimeout(() => e.classList.remove("on"), t.length > 60 ? 7000 : 3200); }
 
 /* ---------- speech: artifact dictation, else Web Speech API ---------- */
 let dict = null, dictTried = false, rec = null, listening = false, wantRec = false;
@@ -947,7 +947,12 @@ usbBtn.onclick = async () => {
   let port; const previous = S.len, previousState = lampState;
   try {
     port = await navigator.serial.requestPort();
-    await port.open({ baudRate: 115200 });
+    try { await port.open({ baudRate: 115200 }); }
+    catch (e) {
+      // 이 탭에서 이미 열린 포트면 닫고 다시 연다
+      if (e.name === "InvalidStateError") { try { await port.close(); } catch (x) {} await port.open({ baudRate: 115200 }); }
+      else throw e;
+    }
     usbReader = port.readable.getReader();
     S.len = 30; lampState = "Hourlight USB connected. Each round lasts 30 seconds.";
     usbBtn.textContent = "USB 연결됨"; usbBtn.title = "연결 해제"; usbBtn.disabled = false;
@@ -960,7 +965,13 @@ usbBtn.onclick = async () => {
       for (const l of ls) receiveLamp(l.trim());
     }
   } catch (err) {
-    if (err.name !== "NotFoundError") toast(usbReader ? "USB 연결이 끊겼어요. 다시 연결해 주세요." : "Arduino 시리얼 모니터와 다른 연결 탭을 닫고 다시 시도해 주세요.");
+    if (err.name !== "NotFoundError") {
+      const why = err.name === "NetworkError" ? "다른 프로그램이나 탭이 포트를 쓰고 있어요. Arduino IDE를 완전히 끄고(⌘Q) 다른 탭을 닫은 뒤, 케이블을 다시 꽂아 주세요."
+        : err.name === "SecurityError" ? "이 페이지에서 USB 권한이 막혀 있어요. 크롬 주소창 왼쪽 아이콘에서 권한을 확인해 주세요."
+        : usbReader ? "USB 연결이 끊겼어요. 케이블을 확인하고 다시 연결해 주세요."
+        : "포트를 열지 못했어요. Arduino IDE를 끄고 케이블을 다시 꽂은 뒤 다시 눌러 주세요.";
+      toast(why + " (" + err.name + ")");
+    }
   } finally {
     if (usbReader) { try { usbReader.releaseLock(); } catch (e) {} usbReader = null; S.len = previous; lampState = previousState; }
     if (port) await port.close().catch(() => {});
