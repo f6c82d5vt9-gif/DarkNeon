@@ -18,13 +18,14 @@ button,input{font:inherit;color:inherit;background:none;border:0;outline:0}
 button{cursor:pointer}
 button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
-#stage{--dy:0px;--dm:0px;--dt:0px;--dh:0px;--fh:330px;position:relative;width:402px;height:874px;flex:none;overflow:hidden;background:#030A2A;transform-origin:center center}
+#stage{--dtop:0px;--dy:0px;--dm:0px;--dt:0px;--dh:0px;--fh:330px;position:relative;width:402px;height:874px;flex:none;overflow:hidden;background:#030A2A;transform-origin:center center}
 .ab{position:absolute}
 .full{position:absolute;left:0;top:0;width:402px;height:874px;pointer-events:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<i id="safe" style="position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top);visibility:hidden"></i>
 <div id="wrap"><div id="stage">
 
 <!-- BG · Floor glow (Figma 레이어를 그대로 내보낸 이미지) -->
@@ -63,8 +64,8 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <!-- Logo · MORAE, Badge · Round (1R), Button · Menu (↗) -->
 <style>
-#logo{left:34px;top:85.8px;width:79.2px;height:14.4px;z-index:6}
-.glass{position:absolute;top:75px;width:36px;height:36px;border-radius:18px;z-index:6;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);font:300 15px/20px var(--sf);letter-spacing:-.025em;color:rgba(255,255,255,.74);display:flex;align-items:center;justify-content:center}
+#logo{left:34px;top:calc(85.8px + var(--dtop));width:79.2px;height:14.4px;z-index:6}
+.glass{position:absolute;top:calc(75px + var(--dtop));width:36px;height:36px;border-radius:18px;z-index:6;-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px);font:300 15px/20px var(--sf);letter-spacing:-.025em;color:rgba(255,255,255,.74);display:flex;align-items:center;justify-content:center}
 #bMenu{left:336px;background:linear-gradient(180deg,rgba(184,184,184,.325),rgba(82,82,82,.24));box-shadow:inset .6px .6px .8px rgba(255,255,255,.35),inset -.6px -.6px .8px rgba(255,255,255,.12)}
 #bRound{left:291px;box-shadow:0 0 0 .6px rgba(255,255,255,.55),inset .6px .6px .8px rgba(255,255,255,.18)}
 #bRound[hidden]{display:none}
@@ -101,8 +102,8 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <!-- ===== D01 · Round · Listening ===== -->
 <style>
-.time{left:34px;top:149px;width:39px;height:17px;text-align:right;font:400 14px/17px var(--inter);color:rgba(150,150,255,.8);font-variant-numeric:tabular-nums}
-#feed{left:32px;top:177px;width:338px;height:var(--fh);overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.time{left:34px;top:calc(149px + var(--dtop));width:39px;height:17px;text-align:right;font:400 14px/17px var(--inter);color:rgba(150,150,255,.8);font-variant-numeric:tabular-nums}
+#feed{left:32px;top:calc(177px + var(--dtop));width:338px;height:var(--fh);overflow:hidden;display:flex;flex-direction:column;gap:14px}
 #feed p{font:400 28px/36px var(--gsf);letter-spacing:-.02em;color:rgba(255,255,255,.4);flex:none}
 #feed p.o2{color:rgba(255,255,255,.2)}
 #feed p.now{color:#fff}
@@ -129,7 +130,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <!-- ===== D03 · Words dropping / D04 · 줍줍 · Picking up ===== -->
 <style>
-#sTr{left:32px;top:177px;width:338px}
+#sTr{left:32px;top:calc(177px + var(--dtop));width:338px}
 #sTr p{font:400 28px/36px var(--gsf);letter-spacing:-.02em;color:rgba(255,255,255,.5);margin-bottom:14px;transition:opacity .5s}
 #stage.picking #sTr p{opacity:0}
 .bub{position:absolute;border-radius:999px;background:linear-gradient(90deg,rgba(59,84,240,.0644),rgba(120,143,255,.0546));box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),0 8px 28px rgba(51,77,255,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
@@ -148,7 +149,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <!-- ===== D05 · New topic · Flip or Shake / D06 · Flip countdown ===== -->
 <style>
-#tSub{left:32px;top:180px;width:338px;font:400 24px/30px var(--gsf);color:#fff}
+#tSub{left:32px;top:calc(180px + var(--dtop));width:338px;font:400 24px/30px var(--gsf);color:#fff}
 #newBub{left:117px;top:calc(506px + var(--dy));width:165px;height:36px;opacity:.56;text-align:center;font:400 14px/36px var(--gsf)}
 #fsBub{left:97px;top:calc(556px + var(--dy));width:207.73px;height:66.12px;text-align:center;font:400 14px/24px var(--gsf);letter-spacing:-.02em;padding-top:9px}
 #fsBub button{display:block;width:100%;height:24px;font:inherit;letter-spacing:inherit}
@@ -173,8 +174,8 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <!-- ===== End ===== -->
 <style>
-#eSub{left:32px;top:180px;width:338px;font:400 24px/30px var(--gsf)}
-#eList{left:32px;top:240px;width:338px;height:calc(500px + var(--dy));overflow:hidden;display:flex;flex-direction:column;gap:14px}
+#eSub{left:32px;top:calc(180px + var(--dtop));width:338px;font:400 24px/30px var(--gsf)}
+#eList{left:32px;top:calc(240px + var(--dtop));width:338px;height:calc(500px + var(--dy) - var(--dtop));overflow:hidden;display:flex;flex-direction:column;gap:14px}
 #eList p{font:400 28px/36px var(--gsf);letter-spacing:-.02em;color:rgba(255,255,255,.4)}
 #eList p:last-child{color:#fff}
 #eList small{display:block;font:400 14px/17px var(--inter);color:rgba(150,150,255,.8);margin-bottom:4px}
@@ -355,14 +356,19 @@ function fit() {
   let s = vw / 402, H = vh / s;
   if (H < 620) { s = Math.min(vh / 874, vw / 402); H = 874; }   // 노트북·가로 화면: Figma 크기 그대로
   const dy = H - 874;
+  // Figma의 상태 표시줄(62px) 자리를 비우지 않고 위쪽 요소를 올림: 로고 위 여백 = 기기 안전 영역 + 24px
+  const safeTop = ($("#safe").getBoundingClientRect().height || 0) / s;
+  const dtop = safeTop + 24 - 85.8;
+  const ex = dy - dtop;                       // 위로 올린 만큼 생긴 여유
   const set = (k, v) => stage.style.setProperty(k, v + "px");
   stage.style.height = H + "px";
   stage.style.transform = `scale(${s})`;
+  set("--dtop", dtop);
   set("--dy", dy);
   set("--dh", dy / 2);
-  set("--dt", dy >= 0 ? dy / 2 : Math.max(-12, dy));
-  set("--dm", dy >= 0 ? dy / 2 : Math.min(0, 185 + dy));
-  set("--fh", Math.max(180, 330 + dy));
+  set("--dt", dtop + (ex >= 0 ? ex / 4 : Math.max(-12, ex)));
+  set("--dm", dtop + (ex >= 0 ? ex / 2 : Math.min(0, 185 + ex)));
+  set("--fh", Math.max(180, 330 + ex));
 }
 if (window.visualViewport) visualViewport.addEventListener("resize", fit);
 addEventListener("resize", fit); fit();
