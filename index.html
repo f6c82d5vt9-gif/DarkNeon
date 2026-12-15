@@ -4,287 +4,335 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MORAE</title>
-<meta name="claude:search" content="Introduction site for MORAE, a sand-timer lamp and phone app that runs brainstorming meetings: flip the lamp to start a round, spoken words settle like sand, and MORAE picks a few words for the next debate topic. Sections cover the concept, three keywords Flip, Settle and Pick-up, the round flow, the Hourlight lamp, app screens, brand and design system. Deep navy product landing page with tilted phone screens and a QR code to open the app.">
+<meta name="claude:search" content="Introduction site for MORAE, a sand-timer lamp and phone app that runs brainstorming meetings: flip the lamp to start a round, spoken words settle like sand, and MORAE picks a few words for the next debate topic. Sections cover the concept, the round flow, three keywords flip, settle and pick, app screens in iPhone mockups, brand and design system. Deep navy landing page with a hand holding a phone and a large MORAE wordmark, and a QR code to open the app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Google+Sans+Flex:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@300;400;600&family=Google+Sans+Flex:wght@300;400;500&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css">
 <style>
-:root{color-scheme:dark;--night:#030A2A;--deep:#0D1A5C;--core:#1C33A8;--glow:#8FB0FF;--mist:#D6E0FF;--white:#fff;--sheet:#F4F6FF;--alert:#DB3345;--fun:"Fredoka","Pretendard",sans-serif;--ui:"Google Sans Flex","Pretendard",sans-serif;--kr:"Pretendard","Apple SD Gothic Neo",sans-serif}
+:root{color-scheme:dark;--night:#030A2A;--glow:#8FB0FF;--mist:#D6E0FF;--sheet:#F4F6FF;--fun:"Fredoka","Pretendard",sans-serif;--ui:"Google Sans Flex","Pretendard",sans-serif;--kr:"Pretendard","Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--night);color:var(--white);font:17px/1.65 var(--kr);overflow-x:clip;word-break:keep-all}
-html{scroll-padding-top:96px;scroll-behavior:smooth}
-a{color:inherit}
-p{margin:0}
-.wrap{max-width:1200px;margin:0 auto;padding:0 clamp(20px,4vw,40px)}
-.h2{font:600 clamp(28px,3vw,36px)/1.35 var(--kr);margin:0}
-.sub{color:rgba(214,224,255,.85);font-size:clamp(16px,1.3vw,19px);line-height:1.65;margin-top:16px}
-.lbl{font:500 15px var(--kr);color:var(--glow)}
-img{display:block;max-width:100%;height:auto}
-.scr{border-radius:clamp(22px,3vw,34px);box-shadow:0 30px 60px rgba(0,0,0,.35)}
-a:focus-visible,button:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+html{scroll-behavior:smooth}
+body{margin:0;background:#000 linear-gradient(180deg,#030A2A 0%,#000 100%);color:#fff;font:400 16px/1.65 var(--kr);word-break:keep-all;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+p,h1,h2,h3,figure{margin:0}
+img{display:block;height:auto}
+a:focus-visible{outline:2px solid var(--glow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* 1440 desktop frame, scaled to the window */
+.page{width:1440px;margin:0 auto;zoom:var(--z,1)}
+section,header,footer,nav{position:relative}
+
+/* type tokens from Figma */
+.t36{font:600 36px/1.4 var(--kr);letter-spacing:-.01em}
+.t28{font:600 28px/1.4 var(--kr);letter-spacing:-.01em}
+.t24{font:600 24px/1.4 var(--kr);letter-spacing:-.02em}
+.b18{font:400 18px/1.65 var(--kr);letter-spacing:-.02em}
+.b16{font:400 16px/1.65 var(--kr)}
+.lab{font:500 15px/1.4 var(--kr)}
+.ui15{font:500 15px/1.3 var(--ui)}
+
+/* Nav */
+nav{height:91px;padding:24px 120px;display:flex;justify-content:space-between;align-items:center}
+nav .logo{width:120px;height:auto}
+nav .links{display:flex;gap:32px}
+nav .links a{color:rgba(255,255,255,.7)}
+nav .links a:hover{color:#fff}
+.tog{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}
+.tog>*{height:35px;padding:0 16px;border-radius:999px;display:flex;align-items:center}
+.tog .on{background:#fff;color:var(--night)}
+
+/* Top visual */
+.top{height:976px;overflow:hidden}
+.top img{width:1440px;height:976px;object-fit:cover;object-position:top}
+
+/* Hero · Main concept */
+.hero{height:726px;overflow:hidden}
+.hero .copy{position:absolute;left:120px;top:80px;width:471px}
+.hero h1{font:300 76px/1.05 var(--ui);letter-spacing:-.02em;height:168px}
+.hero h1 .f6{font:600 80px/1.05 var(--fun)}
+.hero h1 .f4{font:400 80px/1.05 var(--fun)}
+.hero h1 .f3{font:300 80px/1.05 var(--fun)}
+.hero h1 .r{font-weight:400}
+.hero .desc{margin-top:116px;color:rgba(214,224,255,.9);white-space:pre}
+.cta{display:flex;align-items:center;gap:24px;margin-top:48px}
+.btn{height:53px;padding:0 32px;border-radius:999px;background:#fff;color:var(--night);display:inline-flex;align-items:center}
+.gh{color:rgba(255,255,255,.8)}
+.gh:hover{color:#fff}
+.hero .ph{position:absolute}
+.hero .p2{left:1008px;top:29px;width:220px}
+.hero .p1{left:776px;top:142px;width:211px}
+
+/* How it works */
+.how{padding:80px 120px 120px;display:flex;flex-direction:column;align-items:center;gap:48px}
+.steps{width:1200px;display:flex;gap:32px;align-items:flex-start}
+.steps>div{width:214.4px;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
+.steps b{font:600 44px/1.1 var(--fun);letter-spacing:-.02em;color:var(--glow)}
+.steps p{color:var(--mist);white-space:pre-line}
+
+/* Concept keywords photo */
+.kw{height:1286px;overflow:hidden}
+.kw .photo{position:absolute;left:-5px;top:202px;width:1445px;height:881px}
+.khead{position:absolute;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:16px;color:var(--night);text-align:center}
+.khead .s{opacity:.6}
+.kw .khead{top:278px}
+
+/* flip / Settle / pick */
+.words{height:228px;padding:0 20px;display:flex;justify-content:space-between;align-items:center}
+.words>div{width:416px;display:flex;flex-direction:column;align-items:center;text-align:center}
+.words .w{font:400 176px/1.1 var(--ui);letter-spacing:-.02em;height:194px}
+
+/* Panels */
+.pan{height:933px;overflow:hidden}
+.pan .row{position:absolute;left:-5px;top:54px;display:flex}
+.pan .row img{width:482px;height:778px}
+.pan .khead{top:130px}
+
+/* App */
+.app{padding:80px 120px 120px;display:flex;flex-direction:column;align-items:center;gap:48px}
+.app .head{width:299px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.app .head p{color:var(--mist);white-space:pre-line;align-self:stretch}
+.scrs{display:flex;gap:48px}
+.scrs figure{width:255px;display:flex;flex-direction:column;align-items:center;gap:16px}
+.scrs .m{width:255px;height:538px;position:relative}
+.scrs .m img{position:absolute;left:-48px;top:-24px;width:351px;height:634px;max-width:none}
+.scrs figcaption{text-align:center}
+
+/* Brand */
+.brand{padding:80px 120px 120px;display:flex;flex-direction:column;gap:48px}
+.brand .big{width:520px;height:auto}
+.slogan{font:400 76px/1.05 var(--ui);letter-spacing:-.02em}
+.slogan b{font:600 80px/1.05 var(--fun)}
+.brows{width:1200px}
+.brows>i{display:block;height:1px;background:#fff}
+.brows>div{display:flex;gap:24px;padding:24px 0}
+.brows .lab{width:200px;flex:none;color:var(--glow)}
+
+/* Design system */
+.sys{background:var(--sheet);color:var(--night);padding:120px;display:flex;flex-direction:column;align-items:center;gap:80px}
+.sys .head{width:545px;display:flex;flex-direction:column;align-items:center;gap:16px;text-align:center}
+.blk{width:1200px;display:flex;flex-direction:column;align-items:center;gap:32px}
+.sw{width:1160px;display:flex;gap:24px}
+.sw>div{width:124px}
+.sw i{display:block;width:124px;height:124px;border-radius:20px;margin-bottom:8px}
+.sw i.l{box-shadow:inset 0 0 0 1px var(--night)}
+.sw .ui15{display:block;margin-bottom:8px}
+.ty{align-self:stretch;display:flex;flex-direction:column;gap:32px}
+.ty>i{display:block;height:1px;background:var(--night)}
+.ty>div{display:flex;gap:48px;align-items:center}
+.ty .lab{width:300px;flex:none}
+.spc{display:flex;gap:24px;align-items:flex-end}
+.spc>div{display:flex;flex-direction:column;gap:8px}
+.spc i{display:block;height:24px;background:#1C33A8}
+.rad{display:flex;gap:32px}
+.rad>div{display:flex;flex-direction:column;gap:8px}
+.rad i{display:block;width:96px;height:96px;background:#1C33A8;box-shadow:inset 0 0 0 1.5px #1C33A8}
+
+/* Footer */
+footer{height:313px;padding:80px 120px;display:flex;align-items:flex-end;gap:524px}
+footer .cred{width:303px;display:flex;flex-direction:column;gap:16px}
+footer .cred img{width:120px;height:auto}
+footer .cred p{color:var(--mist);white-space:nowrap}
+footer .links{display:flex;gap:32px;align-items:flex-end}
+footer .ghl{width:272px;display:flex;flex-direction:column;gap:8px;white-space:nowrap}
+footer .ghl .lab{color:var(--glow)}
+footer .ghl a:hover{text-decoration:underline}
+footer figure{width:120px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.qr{display:block;width:120px;height:120px;background:#fff;border-radius:12px;padding:9px}
+.qr svg{display:block;width:100%;height:100%}
+
+/* Phone layout */
+@media (max-width:899px){
+  .page{width:auto;zoom:1}
+  nav{height:64px;padding:12px 20px}
+  nav .logo{width:96px}
+  nav .links{display:none}
+  .top{height:auto}.top img{width:100%;height:auto}
+  .hero{height:auto;padding:56px 20px 40px}
+  .hero .copy{position:static;width:auto}
+  .hero h1{font-size:48px;height:auto}.hero h1 .f6,.hero h1 .f4,.hero h1 .f3{font-size:51px}
+  .hero .desc{margin-top:28px;font-size:16px;white-space:normal}
+  .cta{flex-wrap:wrap;margin-top:32px}
+  .hero .phs{position:relative;height:min(112vw,540px);margin-top:24px}
+  .hero .p2{left:52%;top:0;width:40%}
+  .hero .p1{left:10%;top:12%;width:38%}
+  .how{padding:64px 20px}
+  .how .t36,.app .t36{font-size:28px}
+  .steps{width:auto;flex-wrap:wrap;justify-content:center;gap:40px 16px}
+  .steps>div{width:calc(50% - 8px)}
+  .kw{height:auto;padding:56px 0 0}
+  .kw .photo{position:static;width:100%;height:auto;margin-top:32px}
+  .khead{position:static;padding:0 20px}
+  .kw .khead{color:#fff}
+  .t28{font-size:24px}
+  .words{height:auto;padding:48px 20px;flex-direction:column;gap:32px}
+  .words>div{width:auto}
+  .words .w{font-size:96px;height:auto}
+  .pan{height:auto}
+  .pan .row{position:static;flex-direction:column}
+  .pan .row img{width:100%;height:auto}
+  .pan .khead{display:none}
+  .app{padding:64px 20px;overflow:hidden}
+  .app .head{width:auto}
+  .scrs{flex-wrap:wrap;justify-content:center;gap:32px 12px}
+  .scrs figure{width:calc(50% - 6px)}
+  .scrs .m{width:100%;height:auto;aspect-ratio:255/538}
+  .scrs .m img{left:-18.8%;top:-4.5%;width:137.6%;height:auto}
+  .brand{padding:64px 20px;gap:32px}
+  .brand .big{width:70%}
+  .slogan{font-size:34px}.slogan b{font-size:36px}
+  .brows{width:auto}
+  .brows>div{flex-direction:column;gap:4px;padding:18px 0}
+  .sys{padding:64px 20px;gap:56px}
+  .sys .head{width:auto}
+  .blk{width:auto;align-self:stretch}
+  .sw{width:auto;flex-wrap:wrap;gap:20px 12px}
+  .sw>div{width:calc(25% - 9px)}
+  .sw i{width:100%;height:auto;aspect-ratio:1}
+  .sw .ui15,.sw .lab{font-size:12px}
+  .ty>div{flex-direction:column;align-items:flex-start;gap:8px}
+  .ty .big80{font-size:56px!important}.ty .big76{font-size:36px!important}.ty .big36{font-size:26px!important}
+  .spc,.rad{flex-wrap:wrap}
+  footer{height:auto;padding:48px 20px;flex-direction:column;align-items:flex-start;gap:40px}
+  footer .links{flex-wrap:wrap}
+}
 </style>
+<script>
+(function(){function z(){var w=document.documentElement.clientWidth;document.documentElement.style.setProperty('--z',w>=900?(w/1440).toFixed(4):1)}z();addEventListener('resize',z)})();
+</script>
 </head>
 <body>
+<div class="page">
 
-<style>
-nav{position:sticky;top:0;z-index:9;background:rgba(3,10,42,.86);backdrop-filter:blur(14px)}
-nav .wrap{height:91px;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:24px}
-nav .logo{width:120px}
-nav .links{display:flex;justify-content:center;gap:4px}
-nav .links a{text-decoration:none;font:400 16px var(--ui);color:rgba(214,224,255,.78);padding:10px 16px;border-radius:999px}
-nav .links a:hover{color:#fff}
-.tog{display:inline-flex;background:rgba(214,224,255,.08);border-radius:999px;padding:4px}
-.tog a,.tog span{height:38px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;font:400 16px var(--ui);text-decoration:none;color:#fff}
-.tog .on{background:#fff;color:var(--night)}
-@media(max-width:900px){nav .links{display:none}nav .wrap{height:68px;grid-template-columns:auto 1fr auto}nav .logo{width:96px}}
-</style>
-<nav><div class="wrap">
+<nav>
   <img class="logo" src="/images/morae/logo.png" alt="MORAE">
-  <div class="links"><a href="#concept">Concept</a><a href="#how">How it works</a><a href="#hourlight">Hourlight</a><a href="#app">App</a><a href="#system">Design System</a></div>
-  <div class="tog"><span class="on">About</span><a href="./app/">App</a></div>
-</div></nav>
+  <div class="links ui15"><a href="#concept">Concept</a><a href="#how">How it works</a><a href="#hourlight">Hourlight</a><a href="#app">App</a><a href="#system">Design System</a></div>
+  <div class="tog ui15"><span class="on">About</span><a href="./app/">App</a></div>
+</nav>
 
-<style>
-.hero{position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;right:-10%;top:5%;width:70%;height:90%;background:radial-gradient(closest-side,rgba(28,51,168,.55),transparent);pointer-events:none}
-.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);align-items:center;gap:32px;min-height:860px;padding-top:40px;padding-bottom:60px}
-.hero h1{margin:0 0 32px;font:200 clamp(52px,6vw,84px)/1.0 var(--ui);letter-spacing:-.02em}
-.hero h1 b{font:600 1em/1 var(--fun);letter-spacing:-.01em}
-.hero .concept{font:600 clamp(21px,2vw,26px)/1.32 var(--kr);margin-bottom:16px}
-.hero .desc{color:rgba(214,224,255,.85);font-size:18px;line-height:1.65;max-width:480px}
-.cta{display:flex;align-items:center;gap:24px;margin-top:48px;flex-wrap:wrap}
-.btn{height:53px;padding:0 32px;border-radius:999px;background:#fff;color:var(--night);font:500 17px var(--ui);display:inline-flex;align-items:center;text-decoration:none}
-.tlink{font:400 17px var(--ui);text-decoration:none;color:rgba(255,255,255,.9)}
-.tlink:hover{text-decoration:underline}
-.hero .vis{justify-self:end;width:min(118%,720px);margin-right:-6%}
-@media(max-width:900px){.hero .wrap{grid-template-columns:minmax(0,1fr);min-height:0;padding-top:32px}.hero .vis{justify-self:center;width:min(100%,520px)}}
-</style>
-<header class="hero" id="concept"><div class="wrap">
-  <div>
-    <h1><b>So</b>, what did<br>we just <b>say?</b></h1>
-    <p class="concept">떠든 말을 주워 다음 주제를 던지는<br>모래시계 진행자</p>
-    <p class="desc">MORAE는 아이디어 회의를 진행해 주는 모래시계 조명과 앱이에요. 조명을 뒤집으면 한 라운드가 시작되고, 시간이 끝나면 오간 말이 모래처럼 쌓여요. MORAE는 그중 몇 단어를 주워 다음 주제를 던져요.</p>
-    <div class="cta"><a class="btn" href="./app/">Open the app</a><a class="tlink" href="https://github.com/f6c82d5vt9-gif/DarkNeon">GitHub repository</a></div>
+<div class="top"><img src="/images/morae/top.webp" width="2880" height="1952" alt="손에 든 휴대폰에 MORAE 앱이 켜져 있고, 그 위로 큰 MORAE 로고가 놓인 첫 화면"></div>
+
+<header class="hero" id="concept">
+  <div class="copy">
+    <h1><span class="f6">So</span><span class="f4">,</span><span class="r"> </span>what did<br>we just<span class="r"> </span><span class="f3">say?</span></h1>
+    <p class="desc b18">MORAE는 아이디어 회의를 진행해 주는 모래시계 조명과 앱이에요.
+조명을 뒤집으면 한 라운드가 시작되고, 시간이 끝나면 오간 말이
+모래처럼 쌓여요. MORAE는 그중 몇 단어를 주워 다음 주제를 던져요.</p>
+    <div class="cta ui15"><a class="btn" href="./app/">Open the app</a><a class="gh" href="https://github.com/f6c82d5vt9-gif/DarkNeon">GitHub repository</a></div>
   </div>
-  <img class="vis" src="/images/morae/hero.webp" width="1332" height="1332" alt="MORAE 앱 화면 두 개: 온보딩 화면과 단어를 줍는 화면">
-</div></header>
-
-<style>
-.kw{padding:120px 0}
-.kcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:80px}
-.kc{display:flex;flex-direction:column;align-items:center;padding:0 24px}
-.kc .name{font:600 clamp(56px,5.6vw,80px)/1 var(--fun);color:var(--glow);margin:0}
-.kc .kr{font:600 24px/1.4 var(--kr);margin:10px 0 0;align-self:center}
-.kc .head{display:flex;flex-direction:column;align-items:flex-start}
-.kc .d{color:rgba(214,224,255,.85);font-size:17px;line-height:1.6;text-align:center;margin:32px 0 32px}
-.kc img{width:min(100%,220px)}
-.kc .use{align-self:center;width:min(100%,230px);margin-top:28px;display:grid;gap:24px}
-.kc .use p{font-size:16px;line-height:1.6}
-.kc .use .lbl{display:block;margin-bottom:8px}
-@media(max-width:900px){.kcols{grid-template-columns:minmax(0,1fr);gap:96px}}
-</style>
-<section class="kw"><div class="wrap">
-  <h2 class="h2">MORAE의 컨셉 키워드 세 가지</h2>
-  <p class="sub">조명을 다루는 손동작에서 키워드를 정했고,<br>각 키워드는 하드웨어와 앱에 함께 들어갔어요.</p>
-  <div class="kcols">
-    <div class="kc"><div class="head"><p class="name">Flip</p><p class="kr">뒤집어 시작</p></div><p class="d">모래시계를 뒤집듯 조명을 뒤집으면<br>한 라운드가 시작돼요.</p><img class="scr" src="/images/morae/a00.webp" width="804" height="1748" alt="Flip 결과 화면: Flip to start a round 버튼이 있는 첫 화면"><div class="use"><p><span class="lbl">하드웨어</span>기울기 센서가 뒤집힌 순간을 감지해 라운드를 시작해요.</p><p><span class="lbl">앱</span>첫 화면의 버튼과 다음 라운드 안내가 모두 Flip이에요.</p></div></div>
-    <div class="kc"><div class="head"><p class="name">Settle</p><p class="kr">말이 내려앉음</p></div><p class="d">라운드 동안 받아적은 말이 끝나면<br>화면 아래로 떨어져 쌓여요.</p><img class="scr" src="/images/morae/d03.webp" width="804" height="1748" alt="Settle 결과 화면: 단어가 비스듬히 떨어져 아래에 쌓이는 화면"><div class="use"><p><span class="lbl">하드웨어</span>빛이 모래처럼 아래로 줄어들며 남은 시간을 보여줘요.</p><p><span class="lbl">앱</span>단어가 앞, 중간, 뒤 세 겹으로 내려앉아 쌓여요.</p></div></div>
-    <div class="kc"><div class="head"><p class="name">Pick-up</p><p class="kr">줍줍</p></div><p class="d">쌓인 단어 중 몇 개를 주워<br>다음 토론 주제를 만들어요.</p><img class="scr" src="/images/morae/d04.webp" width="804" height="1748" alt="Pick-up 결과 화면: latte와 summer를 주워 올리는 화면"><div class="use"><p><span class="lbl">하드웨어</span>주제가 마음에 안 들면 조명을 흔들어 다시 뽑아요.</p><p><span class="lbl">앱</span>캐릭터 말풍선과 밑줄로 주운 단어를 보여줘요.</p></div></div>
+  <div class="phs">
+    <img class="ph p2" src="/images/morae/heroBack.webp" width="440" height="1170" alt="기울어진 휴대폰에 MORAE 첫 화면">
+    <img class="ph p1" src="/images/morae/heroFront.webp" width="422" height="1120" alt="기울어진 휴대폰에 MORAE 스플래시 화면">
   </div>
-</div></section>
+</header>
 
-<style>
-.how{padding:80px 0 120px}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:32px;margin-top:48px}
-.steps b{display:block;font:600 40px/1 var(--fun);color:var(--glow);margin-bottom:22px}
-.steps h3{font:600 22px/1.4 var(--kr);margin:0 0 14px}
-.steps p{font-size:16px;line-height:1.7;color:rgba(214,224,255,.85);max-width:190px}
-@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}.steps p{max-width:none}}
-</style>
-<section class="how" id="how"><div class="wrap">
-  <h2 class="h2">한 라운드는 이렇게 흘러가요</h2>
+<section class="how" id="how">
+  <h2 class="t36">One round goes like this</h2>
   <div class="steps">
-    <div><b>1</b><h3>파티 만들기</h3><p>호스트가 방을 열면 친구들은 코드나 QR로 들어와요.</p></div>
-    <div><b>2</b><h3>뒤집기</h3><p>조명을 뒤집으면 30초 라운드가 시작돼요. 시간 전에 뒤집어도 바로 끝나요.</p></div>
-    <div><b>3</b><h3>떠들기</h3><p>MORAE가 오가는 말을 받아적어요. 녹음 파일은 남기지 않아요.</p></div>
-    <div><b>4</b><h3>쌓이기</h3><p>시간이 끝나면 받아적은 말이 모래처럼 쌓여요.</p></div>
-    <div><b>5</b><h3>줍줍</h3><p>MORAE가 단어를 주워 새 주제를 던져요. 뒤집으면 다음 라운드, 흔들면 다시 뽑기.</p></div>
+    <div><b>1</b><h3 class="t24">파티 만들기</h3><p class="b16">호스트가 방을 열면
+친구들은 코드나 QR로
+들어와요.</p></div>
+    <div><b>2</b><h3 class="t24">뒤집기</h3><p class="b16">조명을 뒤집으면
+30초 라운드가
+시작돼요.</p></div>
+    <div><b>3</b><h3 class="t24">떠들기</h3><p class="b16">MORAE가 오가는 말을
+받아적어요. 녹음 파일은
+남기지 않아요.</p></div>
+    <div><b>4</b><h3 class="t24">쌓이기</h3><p class="b16">시간이 끝나면
+받아적은 말이
+모래처럼 쌓여요.</p></div>
+    <div><b>5</b><h3 class="t24">줍줍</h3><p class="b16">MORAE가 단어를 주워
+새 주제를 던져요.
+뒤집으면 다음 라운드,
+흔들면 다시 뽑기.</p></div>
   </div>
-</div></section>
+</section>
 
-<style>
-.hw{padding:80px 0 120px}
-.hw .wrap{display:grid;grid-template-columns:minmax(0,520px) minmax(0,600px);justify-content:space-between;gap:56px;align-items:start}
-.photo{aspect-ratio:520/600;border-radius:36px;background:var(--deep);display:grid;place-items:center;color:var(--mist);font:400 15px var(--kr)}
-.hw .t{font:600 clamp(56px,5.4vw,76px)/1.05 var(--fun);margin:0}
-.hw .t2{font:600 24px/1.4 var(--kr);margin:12px 0 0}
-.rows{margin-top:32px}
-.rows div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:20px;padding:18px 0 20px;border-top:1px solid rgba(214,224,255,.5);font-size:16px}
-.rows div .lbl{font-size:15px}
-.hw h3{font:600 24px/1.4 var(--kr);margin:48px 0 0}
-.hw h3+.rows{margin-top:16px}
-@media(max-width:900px){.hw .wrap{grid-template-columns:minmax(0,1fr)}.rows div{grid-template-columns:72px minmax(0,1fr)}}
-</style>
-<section class="hw" id="hourlight"><div class="wrap">
-  <div class="photo">Hourlight 실물 사진</div>
-  <div>
-    <p class="t">Hourlight</p>
-    <p class="t2">빛으로 시간을 재는 모래시계 조명</p>
-    <p class="sub" style="margin-top:12px">뒤집어 두면 라운드가 시작되고, 빛이 아래로<br>조금씩 줄어들며 남은 시간을 보여줘요.</p>
-    <div class="rows">
-      <div><span class="lbl">소재</span><span>알루미늄 프로파일 프레임, 2T 아크릴 패널</span></div>
-      <div><span class="lbl">센서</span><span>기울기 센서로 뒤집기와 흔들기를 감지해요</span></div>
-      <div><span class="lbl">연결</span><span>ESP32가 Wi-Fi로 Supabase에 바로 연결돼요</span></div>
-      <div><span class="lbl">빛</span><span>앱과 같은 MORAE 블루 계열로 빛나요</span></div>
-    </div>
-    <h3>조명과 앱은 같은 말을 해요</h3>
-    <div class="rows">
-      <div><span class="lbl">색</span><span>조명 빛과 앱 화면이 같은 블루 계열을 써요.</span></div>
-      <div><span class="lbl">동작</span><span>뒤집기는 시작, 흔들기는 다시 뽑기예요. 앱 안내도 똑같아요.</span></div>
-      <div><span class="lbl">모양</span><span>조명의 실루엣을 앱 타이머 아이콘에 그대로 옮겨요.</span></div>
-      <div><span class="lbl">이름</span><span>조명과 화면 모두 MORAE, Hourlight, 줍줍이라는 이름을 써요.</span></div>
-    </div>
+<section class="kw" id="hourlight">
+  <img class="photo" src="/images/morae/photo.webp" width="2890" height="1762" alt="밝은 배경 앞 의자에 앉은 두 사람의 실루엣과 그 사이 탁자 위의 파란 조명">
+  <div class="khead"><h2 class="t28">Three concept keywords for</h2><p class="s b18">조명을 다루는 손동작에서 얻은 키워드</p></div>
+</section>
+
+<section class="words">
+  <div><p class="w">flip</p><p class="t24">뒤집어서 시작</p></div>
+  <div><p class="w">Settle</p><p class="t24">내려 앉는 단어들</p></div>
+  <div><p class="w">pick</p><p class="t24">줍줍</p></div>
+</section>
+
+<section class="pan">
+  <div class="row">
+    <img src="/images/morae/panel1.webp" width="964" height="1556" alt="기울어진 휴대폰의 MORAE 첫 화면">
+    <img src="/images/morae/panel2.webp" width="964" height="1556" alt="손에 든 휴대폰에서 대화가 받아적히는 화면">
+    <img src="/images/morae/panel3.webp" width="964" height="1556" alt="기울어진 휴대폰에 새 주제와 주운 단어 latte, summer가 보이는 화면">
   </div>
-</div></section>
+  <div class="khead" aria-hidden="true"><p class="t28">Three concept keywords for</p><p class="s b18">조명을 다루는 손동작에서 얻은 키워드</p></div>
+</section>
 
-<style>
-.app{padding:80px 0 120px}
-.scrs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:48px;margin-top:48px;max-width:1110px}
-.scrs figure{margin:0}
-.scrs figcaption{margin-top:24px;font-size:16px}
-.scrs figcaption .lbl{display:block;margin-bottom:6px}
-@media(max-width:900px){.scrs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px}}
-</style>
-<section class="app" id="app"><div class="wrap">
-  <h2 class="h2">MORAE 앱</h2>
-  <p class="sub">회의하는 동안 화면은 어둡고 조용하게 두고,<br>말이 쌓이고 주제가 나올 때만 또렷해져요.</p>
+<section class="app" id="app">
+  <div class="head"><h2 class="t36">MORAE 앱</h2><p class="b18">회의하는 동안 화면은 어둡고 조용하게 두고,
+말이 쌓이고 주제가 나올 때만 또렷해져요.</p></div>
   <div class="scrs">
-    <figure><img class="scr" src="/images/morae/a00.webp" width="804" height="1748" alt="첫 화면"><figcaption><span class="lbl">Flip에서 나온 기능</span>뒤집어 라운드 시작</figcaption></figure>
-    <figure><img class="scr" src="/images/morae/d03.webp" width="804" height="1748" alt="받아적은 말이 쌓이는 화면"><figcaption><span class="lbl">Settle에서 나온 기능</span>받아적은 말이 쌓이는 화면</figcaption></figure>
-    <figure><img class="scr" src="/images/morae/d04.webp" width="804" height="1748" alt="단어를 줍는 화면"><figcaption><span class="lbl">Pick-up에서 나온 기능</span>AI가 단어를 줍줍</figcaption></figure>
-    <figure><img class="scr" src="/images/morae/d05.webp" width="804" height="1748" alt="새 주제 화면"><figcaption><span class="lbl">Pick-up에서 나온 기능</span>새 주제, 흔들면 다시 뽑기</figcaption></figure>
+    <figure><div class="m"><img src="/images/morae/app1.webp" width="702" height="1268" alt="첫 화면: Flip to start a round"></div><figcaption class="b16">뒤집어 라운드 시작</figcaption></figure>
+    <figure><div class="m"><img src="/images/morae/app2.webp" width="702" height="1268" alt="받아적은 말이 떨어져 쌓이는 화면"></div><figcaption class="b16">받아적은 말이 쌓이는 화면</figcaption></figure>
+    <figure><div class="m"><img src="/images/morae/app3.webp" width="702" height="1268" alt="MORAE가 latte와 summer를 줍는 화면"></div><figcaption class="b16">AI가 단어를 줍줍</figcaption></figure>
+    <figure><div class="m"><img src="/images/morae/app4.webp" width="702" height="1268" alt="새 주제 화면"></div><figcaption class="b16">새 주제, 흔들면 다시 뽑기</figcaption></figure>
   </div>
-</div></section>
+</section>
 
-<style>
-.brand{padding:80px 0 120px}
-.brand .big{width:min(100%,520px)}
-.slogan{font:300 clamp(44px,5.4vw,76px)/1.1 var(--ui);letter-spacing:-.02em;margin:48px 0 48px}
-.slogan b{font:600 1em/1 var(--fun);letter-spacing:0}
-.brows div{display:grid;grid-template-columns:220px minmax(0,1fr);gap:20px;padding:22px 0;border-top:1px solid rgba(214,224,255,.5);font-size:16px}
-.brows .lbl{font-size:14px}
-@media(max-width:700px){.brows div{grid-template-columns:minmax(0,1fr);gap:6px}}
-</style>
-<section class="brand" id="brand"><div class="wrap">
-  <img class="big" src="/images/morae/logo.png" alt="MORAE 로고">
+<section class="brand" id="brand">
+  <img class="big" src="/images/morae/logo_big.webp" width="1040" height="190" alt="MORAE 로고">
   <p class="slogan">Sand keeps the <b>time.</b><br>MORAE keeps the <b>words.</b></p>
   <div class="brows">
-    <div><span class="lbl">브랜드 목적</span><span>아이디어 회의에서 나온 말이 흩어지지 않게 해요.</span></div>
-    <div><span class="lbl">타깃</span><span>팀플, 동아리, 스터디로 아이디어 회의를 자주 하는 대학생 3~6명 팀</span></div>
-    <div><span class="lbl">인사이트</span><span>회의가 끝나면 남는 질문은 늘 하나예요. "그래서 우리 뭐래?"</span></div>
-    <div><span class="lbl">포지셔닝</span><span>회의록 앱은 회의가 끝난 뒤에 정리해요. MORAE는 회의 도중에, 테이블 위에서 다음 주제를 던져요.</span></div>
-    <div><span class="lbl">네이밍</span><span>'뭐래?'와 모래(sand), 말소리의 시간 단위 mora를 겹친 이름이에요.</span></div>
-    <div><span class="lbl">미션</span><span>떠드는 건 우리가, 정리는 MORAE가.</span></div>
-    <div><span class="lbl">핵심 가치</span><span>장난스럽게 회의를 게임처럼 굴리고, 주운 단어로만 주제를 만들고, 토의 중에는 조용히 물러나 있어요.</span></div>
+    <i></i><div><span class="lab">브랜드 목적</span><span class="b18">아이디어 회의에서 나온 말이 흩어지지 않게 해요.</span></div>
+    <i></i><div><span class="lab">타깃</span><span class="b18">팀플, 동아리, 스터디로 아이디어 회의를 자주 하는 대학생 3~6명 팀</span></div>
+    <i></i><div><span class="lab">인사이트</span><span class="b18">회의가 끝나면 남는 질문은 늘 하나예요. "그래서 우리 뭐래?"</span></div>
+    <i></i><div><span class="lab">포지셔닝</span><span class="b18">회의록 앱은 회의가 끝난 뒤에 정리해요. MORAE는 회의 도중에, 테이블 위에서 다음 주제를 던져요.</span></div>
+    <i></i><div><span class="lab">네이밍</span><span class="b18">'뭐래?'와 모래(sand), 말소리의 시간 단위 mora를 겹친 이름이에요.</span></div>
+    <i></i><div><span class="lab">미션</span><span class="b18">떠드는 건 우리가, 정리는 MORAE가.</span></div>
+    <i></i><div><span class="lab">핵심 가치</span><span class="b18">장난스럽게 회의를 게임처럼 굴리고, 주운 단어로만 주제를 만들고, 토의 중에는 조용히 물러나 있어요.</span></div>
   </div>
-</div></section>
+</section>
 
-<style>
-.sys{background:var(--sheet);color:var(--night);padding:120px 0}
-.sys .sub{color:rgba(3,10,42,.8);font-size:17px}
-.sys h3{font:600 24px/1.4 var(--kr);margin:80px 0 32px}
-.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:24px}
-.sw div{font:400 14px/1.55 var(--ui)}
-.sw i{display:block;aspect-ratio:1;border-radius:20px;margin-bottom:14px}
-.sw i.l{box-shadow:inset 0 0 0 1px rgba(3,10,42,.35)}
-.sw small{display:block;font:400 14px var(--kr)}
-@media(max-width:900px){.sw{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.note{font-size:15px;margin-top:32px}
-.ty div{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:center;padding:32px 0;border-top:1px solid rgba(3,10,42,.5)}
-.ty small{font:400 14px var(--kr)}
-@media(max-width:800px){.ty div{grid-template-columns:minmax(0,1fr);gap:8px}}
-.spc{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap}
-.spc div{display:grid;gap:10px;font:400 14px var(--ui)}
-.spc i{display:block;height:24px;background:var(--core)}
-.rad{display:flex;gap:32px;margin-top:40px;flex-wrap:wrap}
-.rad div{display:grid;gap:12px;font:400 14px var(--ui)}
-.rad i{display:block;width:96px;height:96px;background:var(--core)}
-.stage{background:var(--night);color:#fff;border-radius:36px;padding:48px;display:flex;flex-wrap:wrap;gap:48px 56px;align-items:flex-start}
-.stage .it{display:grid;gap:14px;justify-items:start;font:400 14px var(--ui);color:rgba(214,224,255,.85)}
-.bl{height:52px;padding:0 32px;border-radius:999px;background:#fff;color:var(--night);font:500 15px var(--ui);display:inline-flex;align-items:center}
-.bdw{background:#fff;border-radius:14px;padding:10px}
-.bd{height:44px;padding:0 30px;border-radius:999px;background:var(--night);color:#fff;font:500 15px var(--ui);display:inline-flex;align-items:center}
-.tg{display:inline-flex;background:rgba(214,224,255,.08);border-radius:999px;padding:4px}
-.tg span{height:32px;padding:0 14px;border-radius:999px;display:inline-flex;align-items:center;font:400 15px var(--ui)}
-.tg span:first-child{background:#fff;color:var(--night)}
-.chw{background:#fff;border-radius:14px;padding:8px;display:flex;gap:6px}
-.chw span{height:40px;padding:0 16px;border-radius:999px;display:inline-flex;align-items:center;font:400 15px var(--ui);color:var(--night);box-shadow:inset 0 0 0 1px var(--night)}
-.chw span:first-child{background:var(--night);color:#fff}
-.bub{height:52px;padding:0 20px 0 10px;border-radius:999px;display:inline-flex;align-items:center;gap:12px;font:400 15px var(--ui);background:linear-gradient(90deg,#1C33A8,#6E86F2);box-shadow:inset 0 0 0 1.5px rgba(214,224,255,.6),0 0 24px rgba(28,51,168,.6)}
-.bub i{width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 50% 100%,#3550E0,#0B0B12 75%);display:grid;place-items:center}
-.dots{letter-spacing:2px;font-weight:700}
-.sword{font:400 20px var(--ui);color:#fff;text-shadow:0 0 12px rgba(143,176,255,.6)}
-@media(max-width:600px){.stage{padding:28px}}
-</style>
-<section class="sys" id="system"><div class="wrap">
-  <h2 class="h2">MORAE 디자인 시스템</h2>
-  <p class="sub">웹과 앱이 같은 토큰을 써요. 색 8개, 글꼴 3종, 간격과 반경, 컴포넌트 6종이에요.</p>
-  <h3>색</h3>
-  <div class="sw" id="sw"></div>
-  <p class="note">투명도는 100, 85, 70, 50 네 단계만 써요.</p>
-  <h3>글꼴</h3>
-  <div class="ty">
-    <div><small>Fredoka SemiBold 80, 영문 강조 단어</small><span style="font:600 clamp(48px,6vw,80px)/1 var(--fun)">Pick-up</span></div>
-    <div><small>Google Sans Flex Regular 76, 영문 헤드라인</small><span style="font:400 clamp(36px,5.4vw,76px)/1.05 var(--ui);letter-spacing:-.02em">So, what did we just say?</span></div>
-    <div><small>Pretendard SemiBold 36, 한글 제목</small><span style="font:600 clamp(26px,3vw,36px)/1.3 var(--kr)">떠든 말을 주워 다음 주제를 던져요</span></div>
-    <div><small>Pretendard SemiBold 24, 한글 소제목</small><span style="font:600 24px/1.4 var(--kr)">뒤집어 시작</span></div>
-    <div><small>Pretendard Regular 19, 행간 165%, 한글 본문</small><span style="font:400 19px/1.65 var(--kr)">MORAE가 오가는 말을 받아적어요.</span></div>
-    <div><small>Pretendard Medium 15, 라벨</small><span style="font:500 15px var(--kr)">하드웨어</span></div>
-    <div><small>Google Sans Flex Medium 15, 영문 버튼과 UI</small><span style="font:500 15px var(--ui)">Flip to start a round</span></div>
+<section class="sys" id="system">
+  <div class="head"><h2 class="t36">MORAE 디자인 시스템</h2><p class="b18">웹과 앱이 같은 토큰을 써요. 색 8개, 글꼴 3종, 간격과 반경, 컴포넌트 6종이에요.</p></div>
+  <div class="blk">
+    <h3 class="t24">색</h3>
+    <div class="sw" id="sw"></div>
+    <p class="b16">투명도는 100, 85, 70, 50 네 단계만 써요.</p>
   </div>
-  <h3>간격과 반경</h3>
-  <div class="spc" id="spc"></div>
-  <div class="rad"><div><i style="border-radius:12px"></i>radius/s 12</div><div><i style="border-radius:20px"></i>radius/m 20</div><div><i style="border-radius:36px"></i>radius/l 36</div><div><i style="border-radius:999px"></i>radius/pill</div></div>
-  <h3>컴포넌트</h3>
-  <div class="stage">
-    <div class="it"><span class="bl">Flip to start a round</span>Button · Light</div>
-    <div class="it"><span class="bdw"><span class="bd">Flip to start a round</span></span>Button · Dark</div>
-    <div class="it"><span class="tg"><span>About</span><span>App</span></span>Tab Toggle</div>
-    <div class="it"><span class="chw"><span>Seyoung</span><span>Studio IV</span></span>Chip</div>
-    <div class="it"><span class="bub"><i><svg width="16" height="10" viewBox="0 0 25 14"><path d="M23.7221 13.6264C24.2031 13.3671 24.1353 12.6624 24.1037 12.0081C24.0695 11.2874 24.0784 10.629 24.0866 9.96488C24.1003 8.75206 24.1092 7.52037 24.0709 6.27331C24.0345 5.06678 23.9544 3.84558 23.4727 2.77187C23.0747 1.8855 22.4026 1.09979 21.5585 0.632841C20.5541 0.0771125 19.3052 -0.0277419 18.1905 0.259559C17.2429 0.504219 16.392 1.03269 15.7281 1.76247C15.0684 2.48806 14.5943 3.41218 14.1558 4.27478C13.9318 4.71587 13.7166 5.14088 13.5289 5.6302C13.3309 6.14748 13.1637 6.73746 12.8952 7.06531C12.8205 7.15758 12.7369 7.22888 12.6718 7.15269C12.6197 7.09047 12.5786 6.93109 12.5478 6.78919C12.5053 6.59276 12.4814 6.42919 12.4492 6.26212C12.4259 6.14399 12.3978 6.02305 12.3697 5.90562C12.2388 5.35408 12.1059 4.85218 11.9422 4.32861C11.6428 3.36884 11.242 2.33847 10.5863 1.57863C9.17085 -0.0612952 6.56601 -0.43947 4.62781 0.518899C3.76524 0.945307 3.03422 1.63665 2.46556 2.42795C1.87773 3.24581 1.46255 4.17063 1.13986 5.13529C0.787703 6.18802 0.546541 7.2876 0.374575 8.37249C0.182741 9.5874 0.0792881 10.7834 0.0142016 12.092C-0.017314 12.7225 -0.0392378 13.3782 0.443773 13.6278C0.722617 13.7718 1.17137 13.7802 1.51325 13.7522C1.83594 13.7257 2.06408 13.6669 2.39842 13.6949C2.75606 13.7243 3.23564 13.8529 3.53435 13.7571C3.75359 13.6872 3.87554 13.495 3.96461 13.2825C4.18385 12.7575 4.20372 12.1039 4.23044 11.458C4.32772 9.05195 4.51271 6.74375 5.56574 4.5474C5.78772 4.08325 6.04943 3.62329 6.46667 3.46531C6.93187 3.28845 7.59164 3.48558 7.96366 3.88193C8.30759 4.24822 8.40625 4.78437 8.53094 5.29746C8.66523 5.85179 8.83103 6.37886 8.97011 6.90872C9.25923 8.0069 9.43599 9.11696 9.7484 10.2515C10.0211 11.242 10.3972 12.2514 11.2543 12.7016C11.7825 12.9791 12.493 13.0441 13.076 12.8547C13.5536 12.6988 13.9448 12.3716 14.2681 11.9914C14.9033 11.2448 15.2753 10.2941 15.6569 9.36861C16.0584 8.39486 16.4708 7.44837 16.8833 6.48371C17.2731 5.57078 17.6622 4.64177 18.3439 3.91338C18.5173 3.72814 18.7091 3.55618 18.9441 3.49467C19.1996 3.42826 19.5059 3.49327 19.7066 3.66872C19.8861 3.82601 19.9814 4.07206 20.043 4.31603C20.1205 4.6187 20.1479 4.91859 20.1664 5.22127C20.2472 6.53195 20.1629 7.89296 20.1869 9.20783C20.1999 9.8768 20.2403 10.5339 20.2054 11.2266C20.1705 11.9208 20.0602 12.6498 20.289 13.2342C20.3794 13.4649 20.5226 13.6732 20.7549 13.7466C21.0378 13.8368 21.453 13.7271 21.7874 13.6991C22.145 13.6697 22.4101 13.7333 22.7636 13.755C23.0836 13.7746 23.4755 13.7592 23.7221 13.6264Z" fill="#EEF1FF"/></svg></i>MORAE is picking up <span class="dots">•••</span></span>Speech Bubble</div>
-    <div class="it"><span class="sword">Seyoung</span>Settled word</div>
-    <div class="it"><svg width="108" height="108" viewBox="0 0 108 108" aria-hidden="true"><defs><radialGradient id="w1" cx="50%" cy="100%" r="95%"><stop offset="0" stop-color="#3550E0"/><stop offset=".5" stop-color="#16204F"/><stop offset="1" stop-color="#0B0B12"/></radialGradient><filter id="w1b" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter></defs><circle cx="54" cy="54" r="49" fill="none" stroke="rgba(214,224,255,.4)" stroke-width="3.2" filter="url(#w1b)"/><circle cx="54" cy="54" r="36.5" fill="url(#w1)"/><g transform="translate(37.5 33.5) scale(1.33)"><path d="M23.7221 13.6264C24.2031 13.3671 24.1353 12.6624 24.1037 12.0081C24.0695 11.2874 24.0784 10.629 24.0866 9.96488C24.1003 8.75206 24.1092 7.52037 24.0709 6.27331C24.0345 5.06678 23.9544 3.84558 23.4727 2.77187C23.0747 1.8855 22.4026 1.09979 21.5585 0.632841C20.5541 0.0771125 19.3052 -0.0277419 18.1905 0.259559C17.2429 0.504219 16.392 1.03269 15.7281 1.76247C15.0684 2.48806 14.5943 3.41218 14.1558 4.27478C13.9318 4.71587 13.7166 5.14088 13.5289 5.6302C13.3309 6.14748 13.1637 6.73746 12.8952 7.06531C12.8205 7.15758 12.7369 7.22888 12.6718 7.15269C12.6197 7.09047 12.5786 6.93109 12.5478 6.78919C12.5053 6.59276 12.4814 6.42919 12.4492 6.26212C12.4259 6.14399 12.3978 6.02305 12.3697 5.90562C12.2388 5.35408 12.1059 4.85218 11.9422 4.32861C11.6428 3.36884 11.242 2.33847 10.5863 1.57863C9.17085 -0.0612952 6.56601 -0.43947 4.62781 0.518899C3.76524 0.945307 3.03422 1.63665 2.46556 2.42795C1.87773 3.24581 1.46255 4.17063 1.13986 5.13529C0.787703 6.18802 0.546541 7.2876 0.374575 8.37249C0.182741 9.5874 0.0792881 10.7834 0.0142016 12.092C-0.017314 12.7225 -0.0392378 13.3782 0.443773 13.6278C0.722617 13.7718 1.17137 13.7802 1.51325 13.7522C1.83594 13.7257 2.06408 13.6669 2.39842 13.6949C2.75606 13.7243 3.23564 13.8529 3.53435 13.7571C3.75359 13.6872 3.87554 13.495 3.96461 13.2825C4.18385 12.7575 4.20372 12.1039 4.23044 11.458C4.32772 9.05195 4.51271 6.74375 5.56574 4.5474C5.78772 4.08325 6.04943 3.62329 6.46667 3.46531C6.93187 3.28845 7.59164 3.48558 7.96366 3.88193C8.30759 4.24822 8.40625 4.78437 8.53094 5.29746C8.66523 5.85179 8.83103 6.37886 8.97011 6.90872C9.25923 8.0069 9.43599 9.11696 9.7484 10.2515C10.0211 11.242 10.3972 12.2514 11.2543 12.7016C11.7825 12.9791 12.493 13.0441 13.076 12.8547C13.5536 12.6988 13.9448 12.3716 14.2681 11.9914C14.9033 11.2448 15.2753 10.2941 15.6569 9.36861C16.0584 8.39486 16.4708 7.44837 16.8833 6.48371C17.2731 5.57078 17.6622 4.64177 18.3439 3.91338C18.5173 3.72814 18.7091 3.55618 18.9441 3.49467C19.1996 3.42826 19.5059 3.49327 19.7066 3.66872C19.8861 3.82601 19.9814 4.07206 20.043 4.31603C20.1205 4.6187 20.1479 4.91859 20.1664 5.22127C20.2472 6.53195 20.1629 7.89296 20.1869 9.20783C20.1999 9.8768 20.2403 10.5339 20.2054 11.2266C20.1705 11.9208 20.0602 12.6498 20.289 13.2342C20.3794 13.4649 20.5226 13.6732 20.7549 13.7466C21.0378 13.8368 21.453 13.7271 21.7874 13.6991C22.145 13.6697 22.4101 13.7333 22.7636 13.755C23.0836 13.7746 23.4755 13.7592 23.7221 13.6264Z" fill="#EEF1FF"/></g><path d="M45 65q9 7 18 0" fill="none" stroke="#EEF1FF" stroke-width="3.2" stroke-linecap="round"/></svg>Character</div>
+  <div class="blk">
+    <h3 class="t24">글꼴</h3>
+    <div class="ty">
+      <i></i><div><span class="lab">Fredoka SemiBold 80, 영문 강조 단어</span><span class="big80" style="font:600 80px/1.05 var(--fun);letter-spacing:-.02em">Pick-up</span></div>
+      <i></i><div><span class="lab">Google Sans Flex Regular 76, 영문 헤드라인</span><span class="big76" style="font:400 76px/1.05 var(--ui);letter-spacing:-.02em">So, what did we just say?</span></div>
+      <i></i><div><span class="lab">Pretendard SemiBold 36, 한글 제목</span><span class="t36 big36">떠든 말을 주워 다음 주제를 던져요</span></div>
+      <i></i><div><span class="lab">Pretendard SemiBold 24, 한글 소제목</span><span class="t24">뒤집어 시작</span></div>
+      <i></i><div><span class="lab">Pretendard Regular 19, 행간 165%, 한글 본문</span><span class="b18">MORAE가 오가는 말을 받아적어요.</span></div>
+      <i></i><div><span class="lab">Pretendard Medium 15, 라벨</span><span class="lab">하드웨어</span></div>
+      <i></i><div><span class="lab">Google Sans Flex Medium 15, 영문 버튼과 UI</span><span class="ui15">Flip to start a round</span></div>
+    </div>
   </div>
-</div></section>
+  <div class="blk">
+    <h3 class="t24">간격과 반경</h3>
+    <div class="spc ui15" id="spc"></div>
+    <div class="rad ui15"><div><i style="border-radius:12px"></i>radius/s 12</div><div><i style="border-radius:20px"></i>radius/m 20</div><div><i style="border-radius:36px"></i>radius/l 36</div><div><i style="border-radius:999px"></i>radius/pill</div></div>
+  </div>
+</section>
 
-<style>
-footer{padding:80px 0}
-footer .wrap{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap}
-footer .logo{width:120px;margin-bottom:16px}
-footer .cr{font-size:15px;color:rgba(214,224,255,.85);line-height:1.7}
-footer .links{display:flex;align-items:flex-end;gap:32px;flex-wrap:wrap}
-footer .gh .lbl{display:block;margin-bottom:6px}
-footer .gh a{text-decoration:none;font:400 16px var(--ui)}
-footer .gh a:hover{text-decoration:underline}
-footer figure{margin:0;display:grid;gap:12px;justify-items:center;font-size:15px}
-footer .qr{width:120px;height:120px;background:#fff;border-radius:16px;padding:9px}
-footer .qr svg{display:block;width:100%;height:100%}
-</style>
-<footer><div class="wrap">
-  <div><img class="logo" src="/images/morae/logo.png" alt="MORAE"><p class="cr">고려대학교 디자인조형학부 디자인 프로토타이핑<br>2026년 2학기 조세영</p></div>
+<footer>
+  <div class="cred"><img src="/images/morae/logo.png" alt="MORAE"><p class="b16">고려대학교 디자인조형학부 디자인 프로토타이핑<br>2026년 2학기 조세영</p></div>
   <div class="links">
-    <p class="gh"><span class="lbl">GitHub</span><a href="https://github.com/f6c82d5vt9-gif/DarkNeon">github.com/f6c82d5vt9-gif/DarkNeon</a></p>
-    <figure><a class="qr" href="./app/" aria-label="MORAE 앱 열기"><svg version="1.1" viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg"><path fill="#030A2A" d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM11,1H12V2H11zM14,1H15V2H14zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM22,1H23V2H22zM24,1H25V2H24zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM1,2H2V3H1zM7,2H8V3H7zM12,2H13V3H12zM14,2H15V3H14zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM27,2H28V3H27zM33,2H34V3H33zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM10,3H11V4H10zM13,3H14V4H13zM14,3H15V4H14zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM24,3H25V4H24zM25,3H26V4H25zM27,3H28V4H27zM29,3H30V4H29zM30,3H31V4H30zM31,3H32V4H31zM33,3H34V4H33zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM11,4H12V5H11zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM20,4H21V5H20zM21,4H22V5H21zM27,4H28V5H27zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM33,4H34V5H33zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM12,5H13V6H12zM14,5H15V6H14zM16,5H17V6H16zM19,5H20V6H19zM22,5H23V6H22zM24,5H25V6H24zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM17,6H18V7H17zM18,6H19V7H18zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM25,6H26V7H25zM27,6H28V7H27zM33,6H34V7H33zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM9,8H10V9H9zM10,8H11V9H10zM16,8H17V9H16zM19,8H20V9H19zM22,8H23V9H22zM25,8H26V9H25zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM6,9H7V10H6zM7,9H8V10H7zM12,9H13V10H12zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM16,9H17V10H16zM18,9H19V10H18zM19,9H20V10H19zM27,9H28V10H27zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM31,9H32V10H31zM1,10H2V11H1zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM8,10H9V11H8zM17,10H18V11H17zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM27,10H28V11H27zM28,10H29V11H28zM30,10H31V11H30zM31,10H32V11H31zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM8,11H9V12H8zM10,11H11V12H10zM11,11H12V12H11zM16,11H17V12H16zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM23,11H24V12H23zM25,11H26V12H25zM26,11H27V12H26zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM2,12H3V13H2zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM9,12H10V13H9zM13,12H14V13H13zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM20,12H21V13H20zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM25,12H26V13H25zM26,12H27V13H26zM29,12H30V13H29zM30,12H31V13H30zM31,12H32V13H31zM32,12H33V13H32zM33,12H34V13H33zM1,13H2V14H1zM2,13H3V14H2zM3,13H4V14H3zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM12,13H13V14H12zM16,13H17V14H16zM19,13H20V14H19zM22,13H23V14H22zM24,13H25V14H24zM26,13H27V14H26zM28,13H29V14H28zM29,13H30V14H29zM30,13H31V14H30zM32,13H33V14H32zM33,13H34V14H33zM3,14H4V15H3zM5,14H6V15H5zM9,14H10V15H9zM10,14H11V15H10zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM21,14H22V15H21zM22,14H23V15H22zM24,14H25V15H24zM27,14H28V15H27zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM7,15H8V16H7zM8,15H9V16H8zM11,15H12V16H11zM15,15H16V16H15zM18,15H19V16H18zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM32,15H33V16H32zM1,16H2V17H1zM3,16H4V17H3zM6,16H7V17H6zM12,16H13V17H12zM15,16H16V17H15zM17,16H18V17H17zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM22,16H23V17H22zM23,16H24V17H23zM25,16H26V17H25zM26,16H27V17H26zM27,16H28V17H27zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM2,17H3V18H2zM3,17H4V18H3zM4,17H5V18H4zM5,17H6V18H5zM7,17H8V18H7zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM17,17H18V18H17zM18,17H19V18H18zM20,17H21V18H20zM23,17H24V18H23zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM33,17H34V18H33zM1,18H2V19H1zM6,18H7V19H6zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM20,18H21V19H20zM21,18H22V19H21zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM27,18H28V19H27zM28,18H29V19H28zM30,18H31V19H30zM31,18H32V19H31zM33,18H34V19H33zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM9,19H10V20H9zM13,19H14V20H13zM16,19H17V20H16zM18,19H19V20H18zM21,19H22V20H21zM23,19H24V20H23zM26,19H27V20H26zM27,19H28V20H27zM28,19H29V20H28zM29,19H30V20H29zM31,19H32V20H31zM2,20H3V21H2zM4,20H5V21H4zM5,20H6V21H5zM8,20H9V21H8zM11,20H12V21H11zM12,20H13V21H12zM13,20H14V21H13zM16,20H17V21H16zM18,20H19V21H18zM19,20H20V21H19zM21,20H22V21H21zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM32,20H33V21H32zM33,20H34V21H33zM1,21H2V22H1zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM8,21H9V22H8zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM15,21H16V22H15zM17,21H18V22H17zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM26,21H27V22H26zM28,21H29V22H28zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM1,22H2V23H1zM2,22H3V23H2zM6,22H7V23H6zM9,22H10V23H9zM10,22H11V23H10zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM16,22H17V23H16zM19,22H20V23H19zM22,22H23V23H22zM24,22H25V23H24zM27,22H28V23H27zM31,22H32V23H31zM33,22H34V23H33zM1,23H2V24H1zM3,23H4V24H3zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM8,23H9V24H8zM11,23H12V24H11zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM17,23H18V24H17zM18,23H19V24H18zM21,23H22V24H21zM23,23H24V24H23zM26,23H27V24H26zM29,23H30V24H29zM30,23H31V24H30zM31,23H32V24H31zM32,23H33V24H32zM1,24H2V25H1zM4,24H5V25H4zM5,24H6V25H5zM8,24H9V25H8zM9,24H10V25H9zM11,24H12V25H11zM14,24H15V25H14zM15,24H16V25H15zM16,24H17V25H16zM22,24H23V25H22zM24,24H25V25H24zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM31,24H32V25H31zM33,24H34V25H33zM1,25H2V26H1zM3,25H4V26H3zM7,25H8V26H7zM8,25H9V26H8zM11,25H12V26H11zM12,25H13V26H12zM14,25H15V26H14zM16,25H17V26H16zM18,25H19V26H18zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM32,25H33V26H32zM33,25H34V26H33zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM13,26H14V27H13zM14,26H15V27H14zM17,26H18V27H17zM19,26H20V27H19zM20,26H21V27H20zM22,26H23V27H22zM23,26H24V27H23zM25,26H26V27H25zM29,26H30V27H29zM31,26H32V27H31zM33,26H34V27H33zM1,27H2V28H1zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM15,27H16V28H15zM16,27H17V28H16zM19,27H20V28H19zM21,27H22V28H21zM22,27H23V28H22zM24,27H25V28H24zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM31,27H32V28H31zM32,27H33V28H32zM1,28H2V29H1zM7,28H8V29H7zM9,28H10V29H9zM14,28H15V29H14zM16,28H17V29H16zM17,28H18V29H17zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM1,29H2V30H1zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM11,29H12V30H11zM12,29H13V30H12zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM19,29H20V30H19zM20,29H21V30H20zM22,29H23V30H22zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM33,29H34V30H33zM1,30H2V31H1zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM9,30H10V31H9zM10,30H11V31H10zM11,30H12V31H11zM13,30H14V31H13zM14,30H15V31H14zM15,30H16V31H15zM16,30H17V31H16zM17,30H18V31H17zM18,30H19V31H18zM21,30H22V31H21zM22,30H23V31H22zM23,30H24V31H23zM29,30H30V31H29zM31,30H32V31H31zM33,30H34V31H33zM1,31H2V32H1zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM7,31H8V32H7zM9,31H10V32H9zM11,31H12V32H11zM19,31H20V32H19zM20,31H21V32H20zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM28,31H29V32H28zM1,32H2V33H1zM7,32H8V33H7zM10,32H11V33H10zM15,32H16V33H15zM17,32H18V33H17zM20,32H21V33H20zM21,32H22V33H21zM22,32H23V33H22zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM1,33H2V34H1zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM9,33H10V34H9zM11,33H12V34H11zM12,33H13V34H12zM13,33H14V34H13zM14,33H15V34H14zM17,33H18V34H17zM18,33H19V34H18zM20,33H21V34H20zM21,33H22V34H21zM25,33H26V34H25zM27,33H28V34H27zM28,33H29V34H28zM32,33H33V34H32z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></a>폰으로 앱 열기</figure>
+    <div class="ghl"><span class="lab">GitHub</span><a class="ui15" href="https://github.com/f6c82d5vt9-gif/DarkNeon">github.com/f6c82d5vt9-gif/DarkNeon</a></div>
+    <figure><a class="qr" href="./app/" aria-label="MORAE 앱 열기"><svg version="1.1" viewBox="0 0 35 35" xmlns="http://www.w3.org/2000/svg"><path fill="#030A2A" d="M1,1H2V2H1zM2,1H3V2H2zM3,1H4V2H3zM4,1H5V2H4zM5,1H6V2H5zM6,1H7V2H6zM7,1H8V2H7zM11,1H12V2H11zM14,1H15V2H14zM18,1H19V2H18zM19,1H20V2H19zM20,1H21V2H20zM21,1H22V2H21zM22,1H23V2H22zM24,1H25V2H24zM27,1H28V2H27zM28,1H29V2H28zM29,1H30V2H29zM30,1H31V2H30zM31,1H32V2H31zM32,1H33V2H32zM33,1H34V2H33zM1,2H2V3H1zM7,2H8V3H7zM12,2H13V3H12zM14,2H15V3H14zM15,2H16V3H15zM16,2H17V3H16zM18,2H19V3H18zM21,2H22V3H21zM22,2H23V3H22zM25,2H26V3H25zM27,2H28V3H27zM33,2H34V3H33zM1,3H2V4H1zM3,3H4V4H3zM4,3H5V4H4zM5,3H6V4H5zM7,3H8V4H7zM9,3H10V4H9zM10,3H11V4H10zM13,3H14V4H13zM14,3H15V4H14zM18,3H19V4H18zM19,3H20V4H19zM22,3H23V4H22zM24,3H25V4H24zM25,3H26V4H25zM27,3H28V4H27zM29,3H30V4H29zM30,3H31V4H30zM31,3H32V4H31zM33,3H34V4H33zM1,4H2V5H1zM3,4H4V5H3zM4,4H5V5H4zM5,4H6V5H5zM7,4H8V5H7zM9,4H10V5H9zM11,4H12V5H11zM15,4H16V5H15zM16,4H17V5H16zM17,4H18V5H17zM20,4H21V5H20zM21,4H22V5H21zM27,4H28V5H27zM29,4H30V5H29zM30,4H31V5H30zM31,4H32V5H31zM33,4H34V5H33zM1,5H2V6H1zM3,5H4V6H3zM4,5H5V6H4zM5,5H6V6H5zM7,5H8V6H7zM9,5H10V6H9zM12,5H13V6H12zM14,5H15V6H14zM16,5H17V6H16zM19,5H20V6H19zM22,5H23V6H22zM24,5H25V6H24zM27,5H28V6H27zM29,5H30V6H29zM30,5H31V6H30zM31,5H32V6H31zM33,5H34V6H33zM1,6H2V7H1zM7,6H8V7H7zM9,6H10V7H9zM10,6H11V7H10zM14,6H15V7H14zM15,6H16V7H15zM16,6H17V7H16zM17,6H18V7H17zM18,6H19V7H18zM21,6H22V7H21zM22,6H23V7H22zM23,6H24V7H23zM25,6H26V7H25zM27,6H28V7H27zM33,6H34V7H33zM1,7H2V8H1zM2,7H3V8H2zM3,7H4V8H3zM4,7H5V8H4zM5,7H6V8H5zM6,7H7V8H6zM7,7H8V8H7zM9,7H10V8H9zM11,7H12V8H11zM13,7H14V8H13zM15,7H16V8H15zM17,7H18V8H17zM19,7H20V8H19zM21,7H22V8H21zM23,7H24V8H23zM25,7H26V8H25zM27,7H28V8H27zM28,7H29V8H28zM29,7H30V8H29zM30,7H31V8H30zM31,7H32V8H31zM32,7H33V8H32zM33,7H34V8H33zM9,8H10V9H9zM10,8H11V9H10zM16,8H17V9H16zM19,8H20V9H19zM22,8H23V9H22zM25,8H26V9H25zM1,9H2V10H1zM3,9H4V10H3zM4,9H5V10H4zM5,9H6V10H5zM6,9H7V10H6zM7,9H8V10H7zM12,9H13V10H12zM13,9H14V10H13zM14,9H15V10H14zM15,9H16V10H15zM16,9H17V10H16zM18,9H19V10H18zM19,9H20V10H19zM27,9H28V10H27zM28,9H29V10H28zM29,9H30V10H29zM30,9H31V10H30zM31,9H32V10H31zM1,10H2V11H1zM4,10H5V11H4zM5,10H6V11H5zM6,10H7V11H6zM8,10H9V11H8zM17,10H18V11H17zM19,10H20V11H19zM20,10H21V11H20zM21,10H22V11H21zM23,10H24V11H23zM24,10H25V11H24zM25,10H26V11H25zM27,10H28V11H27zM28,10H29V11H28zM30,10H31V11H30zM31,10H32V11H31zM2,11H3V12H2zM4,11H5V12H4zM5,11H6V12H5zM7,11H8V12H7zM8,11H9V12H8zM10,11H11V12H10zM11,11H12V12H11zM16,11H17V12H16zM17,11H18V12H17zM19,11H20V12H19zM21,11H22V12H21zM23,11H24V12H23zM25,11H26V12H25zM26,11H27V12H26zM29,11H30V12H29zM31,11H32V12H31zM32,11H33V12H32zM2,12H3V13H2zM5,12H6V13H5zM6,12H7V13H6zM8,12H9V13H8zM9,12H10V13H9zM13,12H14V13H13zM15,12H16V13H15zM16,12H17V13H16zM17,12H18V13H17zM20,12H21V13H20zM21,12H22V13H21zM22,12H23V13H22zM23,12H24V13H23zM25,12H26V13H25zM26,12H27V13H26zM29,12H30V13H29zM30,12H31V13H30zM31,12H32V13H31zM32,12H33V13H32zM33,12H34V13H33zM1,13H2V14H1zM2,13H3V14H2zM3,13H4V14H3zM6,13H7V14H6zM7,13H8V14H7zM8,13H9V14H8zM12,13H13V14H12zM16,13H17V14H16zM19,13H20V14H19zM22,13H23V14H22zM24,13H25V14H24zM26,13H27V14H26zM28,13H29V14H28zM29,13H30V14H29zM30,13H31V14H30zM32,13H33V14H32zM33,13H34V14H33zM3,14H4V15H3zM5,14H6V15H5zM9,14H10V15H9zM10,14H11V15H10zM15,14H16V15H15zM16,14H17V15H16zM17,14H18V15H17zM18,14H19V15H18zM21,14H22V15H21zM22,14H23V15H22zM24,14H25V15H24zM27,14H28V15H27zM30,14H31V15H30zM31,14H32V15H31zM32,14H33V15H32zM33,14H34V15H33zM2,15H3V16H2zM3,15H4V16H3zM4,15H5V16H4zM5,15H6V16H5zM6,15H7V16H6zM7,15H8V16H7zM8,15H9V16H8zM11,15H12V16H11zM15,15H16V16H15zM18,15H19V16H18zM20,15H21V16H20zM22,15H23V16H22zM23,15H24V16H23zM26,15H27V16H26zM27,15H28V16H27zM28,15H29V16H28zM29,15H30V16H29zM31,15H32V16H31zM32,15H33V16H32zM1,16H2V17H1zM3,16H4V17H3zM6,16H7V17H6zM12,16H13V17H12zM15,16H16V17H15zM17,16H18V17H17zM19,16H20V17H19zM20,16H21V17H20zM21,16H22V17H21zM22,16H23V17H22zM23,16H24V17H23zM25,16H26V17H25zM26,16H27V17H26zM27,16H28V17H27zM29,16H30V17H29zM30,16H31V17H30zM31,16H32V17H31zM2,17H3V18H2zM3,17H4V18H3zM4,17H5V18H4zM5,17H6V18H5zM7,17H8V18H7zM9,17H10V18H9zM12,17H13V18H12zM13,17H14V18H13zM17,17H18V18H17zM18,17H19V18H18zM20,17H21V18H20zM23,17H24V18H23zM26,17H27V18H26zM28,17H29V18H28zM29,17H30V18H29zM33,17H34V18H33zM1,18H2V19H1zM6,18H7V19H6zM12,18H13V19H12zM13,18H14V19H13zM14,18H15V19H14zM15,18H16V19H15zM17,18H18V19H17zM18,18H19V19H18zM19,18H20V19H19zM20,18H21V19H20zM21,18H22V19H21zM23,18H24V19H23zM24,18H25V19H24zM25,18H26V19H25zM27,18H28V19H27zM28,18H29V19H28zM30,18H31V19H30zM31,18H32V19H31zM33,18H34V19H33zM3,19H4V20H3zM5,19H6V20H5zM6,19H7V20H6zM7,19H8V20H7zM9,19H10V20H9zM13,19H14V20H13zM16,19H17V20H16zM18,19H19V20H18zM21,19H22V20H21zM23,19H24V20H23zM26,19H27V20H26zM27,19H28V20H27zM28,19H29V20H28zM29,19H30V20H29zM31,19H32V20H31zM2,20H3V21H2zM4,20H5V21H4zM5,20H6V21H5zM8,20H9V21H8zM11,20H12V21H11zM12,20H13V21H12zM13,20H14V21H13zM16,20H17V21H16zM18,20H19V21H18zM19,20H20V21H19zM21,20H22V21H21zM24,20H25V21H24zM25,20H26V21H25zM26,20H27V21H26zM27,20H28V21H27zM28,20H29V21H28zM29,20H30V21H29zM30,20H31V21H30zM31,20H32V21H31zM32,20H33V21H32zM33,20H34V21H33zM1,21H2V22H1zM5,21H6V22H5zM6,21H7V22H6zM7,21H8V22H7zM8,21H9V22H8zM11,21H12V22H11zM12,21H13V22H12zM13,21H14V22H13zM15,21H16V22H15zM17,21H18V22H17zM20,21H21V22H20zM21,21H22V22H21zM22,21H23V22H22zM23,21H24V22H23zM25,21H26V22H25zM26,21H27V22H26zM28,21H29V22H28zM30,21H31V22H30zM32,21H33V22H32zM33,21H34V22H33zM1,22H2V23H1zM2,22H3V23H2zM6,22H7V23H6zM9,22H10V23H9zM10,22H11V23H10zM12,22H13V23H12zM13,22H14V23H13zM14,22H15V23H14zM16,22H17V23H16zM19,22H20V23H19zM22,22H23V23H22zM24,22H25V23H24zM27,22H28V23H27zM31,22H32V23H31zM33,22H34V23H33zM1,23H2V24H1zM3,23H4V24H3zM5,23H6V24H5zM6,23H7V24H6zM7,23H8V24H7zM8,23H9V24H8zM11,23H12V24H11zM13,23H14V24H13zM14,23H15V24H14zM16,23H17V24H16zM17,23H18V24H17zM18,23H19V24H18zM21,23H22V24H21zM23,23H24V24H23zM26,23H27V24H26zM29,23H30V24H29zM30,23H31V24H30zM31,23H32V24H31zM32,23H33V24H32zM1,24H2V25H1zM4,24H5V25H4zM5,24H6V25H5zM8,24H9V25H8zM9,24H10V25H9zM11,24H12V25H11zM14,24H15V25H14zM15,24H16V25H15zM16,24H17V25H16zM22,24H23V25H22zM24,24H25V25H24zM27,24H28V25H27zM28,24H29V25H28zM29,24H30V25H29zM30,24H31V25H30zM31,24H32V25H31zM33,24H34V25H33zM1,25H2V26H1zM3,25H4V26H3zM7,25H8V26H7zM8,25H9V26H8zM11,25H12V26H11zM12,25H13V26H12zM14,25H15V26H14zM16,25H17V26H16zM18,25H19V26H18zM23,25H24V26H23zM24,25H25V26H24zM25,25H26V26H25zM26,25H27V26H26zM27,25H28V26H27zM28,25H29V26H28zM29,25H30V26H29zM30,25H31V26H30zM32,25H33V26H32zM33,25H34V26H33zM9,26H10V27H9zM10,26H11V27H10zM11,26H12V27H11zM13,26H14V27H13zM14,26H15V27H14zM17,26H18V27H17zM19,26H20V27H19zM20,26H21V27H20zM22,26H23V27H22zM23,26H24V27H23zM25,26H26V27H25zM29,26H30V27H29zM31,26H32V27H31zM33,26H34V27H33zM1,27H2V28H1zM2,27H3V28H2zM3,27H4V28H3zM4,27H5V28H4zM5,27H6V28H5zM6,27H7V28H6zM7,27H8V28H7zM10,27H11V28H10zM11,27H12V28H11zM12,27H13V28H12zM15,27H16V28H15zM16,27H17V28H16zM19,27H20V28H19zM21,27H22V28H21zM22,27H23V28H22zM24,27H25V28H24zM25,27H26V28H25zM27,27H28V28H27zM29,27H30V28H29zM31,27H32V28H31zM32,27H33V28H32zM1,28H2V29H1zM7,28H8V29H7zM9,28H10V29H9zM14,28H15V29H14zM16,28H17V29H16zM17,28H18V29H17zM22,28H23V29H22zM23,28H24V29H23zM24,28H25V29H24zM25,28H26V29H25zM29,28H30V29H29zM30,28H31V29H30zM31,28H32V29H31zM32,28H33V29H32zM1,29H2V30H1zM3,29H4V30H3zM4,29H5V30H4zM5,29H6V30H5zM7,29H8V30H7zM9,29H10V30H9zM11,29H12V30H11zM12,29H13V30H12zM14,29H15V30H14zM15,29H16V30H15zM16,29H17V30H16zM19,29H20V30H19zM20,29H21V30H20zM22,29H23V30H22zM25,29H26V30H25zM26,29H27V30H26zM27,29H28V30H27zM28,29H29V30H28zM29,29H30V30H29zM30,29H31V30H30zM33,29H34V30H33zM1,30H2V31H1zM3,30H4V31H3zM4,30H5V31H4zM5,30H6V31H5zM7,30H8V31H7zM9,30H10V31H9zM10,30H11V31H10zM11,30H12V31H11zM13,30H14V31H13zM14,30H15V31H14zM15,30H16V31H15zM16,30H17V31H16zM17,30H18V31H17zM18,30H19V31H18zM21,30H22V31H21zM22,30H23V31H22zM23,30H24V31H23zM29,30H30V31H29zM31,30H32V31H31zM33,30H34V31H33zM1,31H2V32H1zM3,31H4V32H3zM4,31H5V32H4zM5,31H6V32H5zM7,31H8V32H7zM9,31H10V32H9zM11,31H12V32H11zM19,31H20V32H19zM20,31H21V32H20zM22,31H23V32H22zM23,31H24V32H23zM24,31H25V32H24zM25,31H26V32H25zM26,31H27V32H26zM27,31H28V32H27zM28,31H29V32H28zM1,32H2V33H1zM7,32H8V33H7zM10,32H11V33H10zM15,32H16V33H15zM17,32H18V33H17zM20,32H21V33H20zM21,32H22V33H21zM22,32H23V33H22zM26,32H27V33H26zM27,32H28V33H27zM29,32H30V33H29zM30,32H31V33H30zM31,32H32V33H31zM1,33H2V34H1zM2,33H3V34H2zM3,33H4V34H3zM4,33H5V34H4zM5,33H6V34H5zM6,33H7V34H6zM7,33H8V34H7zM9,33H10V34H9zM11,33H12V34H11zM12,33H13V34H12zM13,33H14V34H13zM14,33H15V34H14zM17,33H18V34H17zM18,33H19V34H18zM20,33H21V34H20zM21,33H22V34H21zM25,33H26V34H25zM27,33H28V34H27zM28,33H29V34H28zM32,33H33V34H32z" id="qr-path" fill="#000000" fill-opacity="1" fill-rule="nonzero" stroke="none"/></svg></a><figcaption class="lab">폰으로 앱 열기</figcaption></figure>
   </div>
-</div></footer>
+</footer>
 
+</div>
 <script>
 {
 const C=[["night","#030A2A","바탕"],["deep","#0D1A5C","뒤쪽 단어, 어두운 면"],["core","#1C33A8","캐릭터, 빛"],["glow","#8FB0FF","강조, 주운 단어"],["mist","#D6E0FF","보조 글자"],["white","#FFFFFF","본문 글자, 버튼"],["sheet","#F4F6FF","시트, 밝은 면"],["alert","#DB3345","게임 종료"]];
-document.getElementById("sw").innerHTML=C.map(([n,h,u])=>`<div><i class="${n==="white"||n==="sheet"?"l":""}" style="background:${h}"></i>color/${n}<br>${h}<small>${u}</small></div>`).join("");
-document.getElementById("spc").innerHTML=[4,8,12,16,24,32,48,80,120].map(v=>`<div><i style="width:${Math.max(4,v*.75)}px"></i>${v}</div>`).join("");
+document.getElementById("sw").innerHTML=C.map(([n,h,u])=>`<div><i class="${n==="white"||n==="sheet"?"l":""}" style="background:${h}"></i><span class="ui15">color/${n}</span><span class="ui15">${h}</span><span class="lab">${u}</span></div>`).join("");
+document.getElementById("spc").innerHTML=[4,8,12,16,24,32,48,80,120].map(v=>`<div><i style="width:${v}px"></i>${v}</div>`).join("");
 }
 </script>
 </body>
