@@ -314,6 +314,17 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <p id="toast" class="ab" style="z-index:25"></p>
 
+<!-- S00a · Splash · Logo → S00b · Splash · Glow → A00 (안개는 아래 공통 BG · White fog 레이어) -->
+<style>
+#splash{position:absolute;left:0;top:0;width:402px;height:874px;background:#000;z-index:29;transition:opacity .7s ease}
+#splash .eg{position:absolute;left:0;top:348px;width:402px;height:526px;background:linear-gradient(0deg,rgba(69,110,255,.6),rgba(69,110,255,0));transition:top .9s cubic-bezier(.4,0,.2,1),height .9s cubic-bezier(.4,0,.2,1)}
+#splash img{position:absolute;left:110.41px;top:380.46px;width:180.18px;height:32.08px;transition:opacity .5s}
+#splash.b .eg{top:694px;height:180px}
+#splash.b img{opacity:0}
+#splash.out{opacity:0;pointer-events:none}
+</style>
+<div id="splash" aria-hidden="true"><i class="eg"></i><img src="logo.png" alt=""></div>
+
 <!-- BG · White fog: 모든 레이어 위 (Figma 순서 그대로) -->
 <img class="full" src="fog.webp" alt="" style="z-index:30">
 
@@ -943,6 +954,15 @@ usbBtn.onclick = async () => {
     if (openSheet && openSheet.id === "shHost") drawLens();
   }
 };
+
+/* ---------- splash: S00a 1.4초 → S00b 0.9초 → A00 ---------- */
+{
+  const sp = $("#splash");
+  const skip = () => { sp.classList.add("b", "out"); setTimeout(() => sp.remove(), 800); };
+  setTimeout(() => sp.classList.add("b"), 1400);
+  setTimeout(skip, 2500);
+  sp.addEventListener("click", skip);
+}
 
 /* ---------- deep link #join-xxxx ---------- */
 const m = location.hash.match(/^#join-([a-z0-9]{4})$/);
