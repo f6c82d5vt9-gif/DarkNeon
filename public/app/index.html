@@ -915,7 +915,7 @@ function setBright(v) {
 
 /* ---------- sample talk ---------- */
 function demo() {
-  const D = [["Seyoung", "are you team mint choco or not?"], ["Jisu", "Mint chocolate tastes like toothpaste. Sorry."], ["Doyun", "No way, it's so refreshing. Best ice cream flavor."], ["Harin", "Okay, but would you actually order it every time?"], ["Jisu", "You put mint choco in your coffee, right?"], ["Doyun", "Wait, mint choco latte is actually a thing? Only in summer though."]];
+  const D = [["Seyoung", "Are you team mint choco or not?"], ["Jisu", "Mint chocolate tastes like toothpaste. Sorry."], ["Doyun", "No way, it's so refreshing. Best ice cream flavor in summer."], ["Harin", "Okay, but would you actually order it every time?"], ["Seyoung", "Wait, there's a mint choco latte at the cafe now."], ["Jisu", "A latte with toothpaste? Gross. Iced mint latte in summer is perfect. With a cookie, even better."], ["Doyun", "Summer only, fine. But mint choco in winter? No way."]];
   if (S.phase !== "listen") return;
   const t0 = Date.now();
   D.forEach(([n, t], i) => lines.set("demo:" + S.round + ":" + i, { name: n, t, r: S.round, at: t0 + i, me: false }));
