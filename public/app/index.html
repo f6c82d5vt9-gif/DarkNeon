@@ -707,9 +707,10 @@ function settle() {
   $("#char").src = CH.settle;
   const tr = $("#sTr"); tr.textContent = "";
   roundLines().slice(-2).forEach(l => tr.append(el("p", "", l.t)));
-  const pile = $("#pile"); pile.textContent = ""; pile.className = "";
-  const ws = S.words.length ? S.words : ["um", "so", "anyway", "wait"];
+  const pile = $("#pile"); pile.textContent = ""; pile.className = ""; upEls = [];
+  const ws = S.words;
   spots = [];
+  if (!ws.length) return;
   const order = shuffle(SL.map((s, i) => i));
   order.forEach((si, k) => {
     const s = SL[si], w = ws[k % ws.length];
@@ -728,15 +729,22 @@ function setPicking(on) {
   $("#char").src = on ? CH.pick : CH.settle;
   $("#pile").classList.toggle("p04", on);
 }
+let upEls = [];
 function placeUp(stageKey) {
   let k = 0;
+  upEls = upEls.filter(c => c.isConnected);
   for (const p of S.picked) {
-    const sp = spots.find(s => s.w === p && !s.c.classList.contains("up")) || spots.find(s => s.w.toLowerCase() === p.toLowerCase() && !s.c.classList.contains("up"));
-    let c = sp && sp.c;
+    // 이미 떠오른 단어가 있으면 그것을 그대로 옮김 (같은 단어를 두 번 올리지 않음)
+    let c = upEls.find(e => e.textContent === p && e.dataset.k === String(k));
+    if (!c) {
+      const sp = spots.find(s => s.w === p && !s.c.classList.contains("up")) || spots.find(s => s.w.toLowerCase() === p.toLowerCase() && !s.c.classList.contains("up"));
+      c = sp && sp.c;
+    }
     if (!c) { c = el("span", "w M", p); c.style.left = "180px"; c.style.top = "760px"; $("#pile").append(c); spots.push({ c, s: null, w: p }); }
     const u = UP[stageKey][k]; if (!u) break;
     c.classList.remove("fall", "F", "M", "B", "acc"); c.classList.add("up", u.L);
     c.style.left = u.x + "px"; c.style.top = u.y + "px"; c.style.transform = "rotate(0deg)"; c.style.fontSize = u.fs + "px";
+    c.dataset.k = String(k); if (!upEls.includes(c)) upEls.push(c);
     k++;
   }
 }
@@ -778,6 +786,10 @@ Answer with JSON only: {"picked":["",""],"topic":"","why":""}`;
       if (pk.length && typeof v.topic === "string" && v.topic.trim()) res = { picked: pk, topic: str(v.topic.trim(), 120), why: str(v.why, 90) };
     } catch (e) {}
   }
+  if (!res && S.words.length < 2) {
+    S.phase = "topic"; Object.assign(S, { picked: [], topic: "No words settled this round. Talk a little more, then flip again.", why: "" }); push();
+    $("#pile").textContent = ""; spots = []; upEls = []; drawTopic(); return;
+  }
   if (!res) res = fallback(exclude);
   for (const w of res.picked) if (!S.words.includes(w)) S.words.push(w);
   Object.assign(S, res); S.phase = "topic"; push();
@@ -809,8 +821,8 @@ function drawTopic() {
   $("#tTime").textContent = "00:00";
 }
 function buildRestingPile() {
-  const pile = $("#pile"); pile.textContent = ""; spots = [];
-  const ws = S.words.length ? S.words : ["um", "so"];
+  const pile = $("#pile"); pile.textContent = ""; spots = []; upEls = [];
+  const ws = S.words; if (!ws.length) return;
   SL.forEach((s, k) => { const w = ws[k % ws.length]; const c = el("span", "w " + s.L, w); c.style.left = s.x + "px"; c.style.top = s.y + "px"; c.style.transform = `rotate(${-s.r}deg)`; pile.append(c); spots.push({ c, s, w }); });
 }
 function drawCount() {
