@@ -12,7 +12,9 @@
 <style>
 :root{--night:#030A2A;--glow:#8FB0FF;--gsf:"Google Sans Flex",system-ui,sans-serif;--fre:"Fredoka","Google Sans Flex",sans-serif;--sf:-apple-system,"SF Pro Text","Google Sans Flex",sans-serif;--inter:"Inter","Google Sans Flex",sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#030A2A;overflow:hidden}
+html{height:100%;overflow:hidden;background:#030A2A}
+html.phone{background:linear-gradient(180deg,#030A2A 50%,#fff 50%)}
+body{height:100%;overflow:hidden;background:transparent}
 body{color:#fff;font-family:var(--gsf);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
 button,input{font:inherit;color:inherit;background:none;border:0;outline:0}
 button{cursor:pointer}
@@ -328,6 +330,9 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <!-- BG · White fog: 모든 레이어 위 (Figma 순서 그대로) -->
 <img class="full" src="fog.webp" alt="" style="z-index:30;top:var(--dy)">
+<!-- 폰: 화면 아래가 브라우저 주소창 뒤 흰 배경으로 자연스럽게 이어지게 -->
+<style>#fade{position:absolute;left:0;bottom:0;width:402px;height:36px;z-index:31;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);display:none}html.phone #fade{display:block}</style>
+<i id="fade"></i>
 
 </div></div>
 
@@ -354,7 +359,9 @@ const stage = $("#stage");
 function fit() {
   const vw = innerWidth, vh = innerHeight;
   let s = vw / 402, H = vh / s;
-  if (H < 620) { s = Math.min(vh / 874, vw / 402); H = 874; }   // 노트북·가로 화면: Figma 크기 그대로
+  const phone = H >= 620;
+  if (!phone) { s = Math.min(vh / 874, vw / 402); H = 874; }   // 노트북·가로 화면: Figma 크기 그대로
+  document.documentElement.classList.toggle("phone", phone);
   const dy = H - 874;
   // Figma의 상태 표시줄(62px) 자리를 비우지 않고 위쪽 요소를 올림: 로고 위 여백 = 기기 안전 영역 + 24px
   const safeTop = ($("#safe").getBoundingClientRect().height || 0) / s;
