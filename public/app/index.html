@@ -49,7 +49,7 @@ section.on{display:flex}
 <div class="app">
   <div class="bar">
     <img class="logo" src="logo.png" alt="MORAE">
-    <div class="r"><span class="ring1" id="b-round" hidden>1R</span><button class="glass" id="b-menu" aria-label="메뉴">↗</button></div>
+    <div class="r"><button id="usb-lamp" hidden style="border-radius:24px;padding:0 12px;background:#d6e0ff;color:#030a2a;font-size:14px">USB 연결</button><span class="ring1" id="b-round" hidden>1R</span><button class="glass" id="b-menu" aria-label="메뉴">↗</button></div>
   </div>
 
 <style>
@@ -529,7 +529,7 @@ document.addEventListener("keydown", e => {
 const LENS = [[180, "3 min"], [300, "5 min"], [420, "7 min"]];
 function drawLens() {
   const box = $("#lens"); box.textContent = "";
-  LENS.forEach(([v, t]) => { const b = el("button", "chip", t); b.setAttribute("aria-pressed", String(S.len === v)); b.onclick = () => { if (S.role === "member") return; S.len = v; drawLens(); push(); }; box.append(b); });
+  (usbReader ? [[30, "30 sec"]] : LENS).forEach(([v, t]) => { const b = el("button", "chip", t); b.setAttribute("aria-pressed", String(S.len === v)); b.onclick = () => { if (S.role === "member") return; S.len = v; drawLens(); push(); }; box.append(b); });
   $("#lampfill").style.height = (30 + (S.len / 420) * 60) + "%";
   $("#lamp-st").textContent = lampState;
 }
@@ -762,11 +762,68 @@ function demo() {
   drawFeed();
 }
 
-/* ---------- Hourlight lamp (GitHub + Supabase only) ---------- */
+/* Hourlight USB, 30-second firmware */
+const usbBtn = $("#usb-lamp");
+let usbReader = null;
+usbBtn.hidden = !navigator.serial;
+function receiveLamp(line) {
+  if (/ERROR|disconnected/.test(line)) {
+    usbBtn.textContent = "센서 오류";
+    return;
+  }
+  if (S.role === "member" || S.phase === "end" || (S.screen === "intro" && mode !== "host")) return;
+  if (line === "flip" && ["idle", "topic"].includes(S.phase)) {
+    S.name = str($("#h-name").value.trim(), 12) || S.name || savedName() || "Host";
+    sheet(null);
+    flip();
+  } else if (line === "time_up" && S.phase === "listen") {
+    sheet(null);
+    endRound();
+  } else if (line === "shake" && S.phase === "topic") {
+    sheet(null);
+    shake();
+  }
+}
+usbBtn.onclick = async () => {
+  if (usbReader) { await usbReader.cancel(); return; }
+  usbBtn.disabled = true;
+  let port;
+  const previous = S.len, previousState = lampState;
+  try {
+    port = await navigator.serial.requestPort();
+    await port.open({baudRate:115200});
+    usbReader = port.readable.getReader();
+    S.len = 30;
+    lampState = "Hourlight USB connected. Each round lasts 30 seconds.";
+    usbBtn.textContent = "USB 연결됨";
+    usbBtn.title = "연결 해제";
+    usbBtn.disabled = false;
+    const decoder = new TextDecoder();
+    let buffer = "";
+    while (true) {
+      const {done,value} = await usbReader.read();
+      if (done) break;
+      const lines = (buffer + decoder.decode(value,{stream:true})).split("\n");
+      buffer = lines.pop().slice(-160);
+      for (const line of lines) receiveLamp(line.trim());
+    }
+  } catch (err) {
+    if (err.name !== "NotFoundError") alert(usbReader ? "USB 연결이 끊겼어요. 다시 연결해 주세요." : "Arduino 시리얼 모니터와 다른 연결 탭을 닫고 다시 시도해 주세요.");
+  } finally {
+    usbBtn.disabled = true;
+    if (usbReader) { usbReader.releaseLock(); usbReader = null; S.len = previous; lampState = previousState; }
+    if (port) await port.close().catch(()=>{});
+    usbBtn.textContent = "USB 연결";
+    usbBtn.title = "";
+    usbBtn.disabled = false;
+    if (openSheet?.id === "sh-lamp") drawLens();
+  }
+};
 let lampState = IN_ARTIFACT ? "The lamp can't reach this page here. Use the buttons, or F and S on a keyboard." : "Lamp not connected. Use the buttons, or F and S on a keyboard.";
 supa().then(sb => {
   if (!sb) return;
   sb.channel("lamp-" + CFG.lampId).on("postgres_changes", { event: "INSERT", schema: "public", table: "lamp_events", filter: "lamp_id=eq." + CFG.lampId }, p => {
+    if (usbReader) return;
     const t = p.new && p.new.type;
     if (t === "flip") { if (S.screen === "intro" && S.role !== "member") { S.name = S.name || savedName() || "Host"; flip(); } else flip(); }
     if (t === "shake") shake();
