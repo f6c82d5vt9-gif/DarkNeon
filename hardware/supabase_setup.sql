@@ -19,7 +19,12 @@ create table if not exists public.commands (
   created_at timestamptz not null default now()
 );
 
--- 3) 보안 규칙: 공개용 anon 키로는 정해진 신호만 넣고 읽을 수 있음 (수정·삭제 불가)
+-- 3) 공개 키(anon / publishable)에 읽기·쓰기 권한 주기 (새 프로젝트는 자동으로 안 줌)
+grant usage on schema public to anon, authenticated;
+grant select, insert on public.lamp_events to anon, authenticated;
+grant select, insert on public.commands    to anon, authenticated;
+
+-- 4) 보안 규칙: 공개 키로는 정해진 신호만 넣고 읽을 수 있음 (수정·삭제 불가)
 alter table public.lamp_events enable row level security;
 alter table public.commands    enable row level security;
 
@@ -35,7 +40,7 @@ create policy "commands insert" on public.commands for insert to anon, authentic
 drop policy if exists "commands read" on public.commands;
 create policy "commands read" on public.commands for select to anon, authenticated using (true);
 
--- 4) 앱이 신호를 실시간으로 받도록 Realtime 켜기
+-- 5) 앱이 신호를 실시간으로 받도록 Realtime 켜기
 do $$
 begin
   if not exists (select 1 from pg_publication_tables where pubname = 'supabase_realtime' and schemaname = 'public' and tablename = 'lamp_events') then
