@@ -42,7 +42,7 @@ static void moraeLog(const String& s) { Serial.print(s + "\r\n"); }
 // 등록하지 않으면 시리얼에 값만 찍어요. 이 함수는 Wi-Fi 작업(코어 0)에서 불려요.
 typedef void (*MoraeBrightFn)(int);
 static MoraeBrightFn moraeBrightFn = nullptr;
-inline void moraeOnBrightness(MoraeBrightFn f) { moraeBrightFn = f; }
+inline void moraeOnBrightness(void (*f)(int)) { moraeBrightFn = f; }   // .ino 자동 선언과 충돌하지 않게 typedef 대신 직접 씀
 
 static void moraeHeaders(HTTPClient& http) {
   http.addHeader("apikey", SUPABASE_ANON);       // sb_publishable_ 키는 apikey 헤더에만 넣음
