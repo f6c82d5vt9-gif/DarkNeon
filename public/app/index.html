@@ -194,7 +194,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 #pile{position:absolute;left:0;top:var(--dy);width:402px;height:874px;z-index:8;pointer-events:none;transition:opacity .6s}
 #pile.p04 .w:not(.up){opacity:.1}
 #pile.p05 .w:not(.up){opacity:.2}
-.w{position:absolute;white-space:nowrap;font-family:var(--gsf);font-weight:400;line-height:normal;transform-origin:0 0;transition:left 1.25s cubic-bezier(.45,0,.7,1),top 1.25s cubic-bezier(.45,0,.7,1),transform 1.25s ease-out,font-size .6s,color .6s,opacity .5s}
+.w{position:absolute;white-space:nowrap;font-family:var(--gsf);font-weight:400;line-height:normal;transform-origin:0 0;transition:left 1.25s cubic-bezier(.45,0,.7,1),top 1.25s cubic-bezier(.45,0,.7,1),transform 1.25s ease-out,font-size .6s,color .6s,opacity .5s,text-shadow .8s ease-out;text-decoration:underline transparent;text-decoration-thickness:1.5px;text-underline-offset:3px}
 .w.F{font-size:19px;color:#fff}
 .w.F.acc{color:#8FB0FF}
 .w.M{font-size:15.6px;color:rgba(214,224,255,.72);text-shadow:.49px .99px 0 rgba(19,35,122,.8),.99px 1.97px 0 rgba(19,35,122,.8)}
@@ -202,7 +202,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 .w.fall.F{text-shadow:0 0 12px rgba(120,161,255,.9),.6px 1.2px 0 #1C33A8}
 .w.fall.M{text-shadow:0 0 12px rgba(120,161,255,.9),.49px .99px 0 rgba(19,35,122,.8),.99px 1.97px 0 rgba(19,35,122,.8)}
 .w.fall.B{text-shadow:0 0 12px rgba(120,161,255,.9),.39px .78px 0 rgba(13,26,92,.6),.78px 1.57px 0 rgba(13,26,92,.6)}
-.w.up{color:#8FB0FF!important;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;transition:left .9s cubic-bezier(.2,.9,.3,1),top .9s cubic-bezier(.2,.9,.3,1),transform .6s,font-size .6s,opacity .4s}
+.w.up{color:#8FB0FF!important;text-decoration-color:#8FB0FF;transition:left .9s cubic-bezier(.2,.9,.3,1),top .9s cubic-bezier(.2,.9,.3,1),transform .6s,font-size .6s,opacity .4s,text-decoration-color .5s ease .7s}
 </style>
 <div id="pile"></div>
 
@@ -317,6 +317,44 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 
 <p id="toast" class="ab" style="z-index:25"></p>
 
+<!-- Micro-interactions: 짧고 부드럽게. 튀거나 넘쳤다 돌아오는(오버슈트) 움직임은 쓰지 않음 -->
+<style>
+:root{--ease:cubic-bezier(.2,.8,.2,1)}
+button{transition:scale .14s var(--ease),opacity .2s,color .28s}
+button:active{scale:.97}
+.glass:active{scale:.92}
+#bMic:active{scale:1}
+.scr.on{animation:scrIn .32s var(--ease)}
+@keyframes scrIn{from{opacity:0}}
+#tog::before{content:"";position:absolute;top:4px;left:4px;width:63px;height:30px;border-radius:999px;background:#fff;transition:left .3s var(--ease),width .3s var(--ease)}
+#tog.j::before{left:69px;width:60px}
+#tog button[aria-pressed=true]{background:transparent}
+#feed p.in{animation:lineIn .38s var(--ease)}
+@keyframes lineIn{from{opacity:0;translate:0 8px}}
+#ping{position:absolute;left:133px;top:calc(637px + var(--dy));width:135.5px;height:135.5px;border-radius:50%;z-index:8;pointer-events:none;opacity:0;box-shadow:0 0 0 1.5px rgba(143,176,255,.55),0 0 18px rgba(143,176,255,.35)}
+#ping.go{animation:ping .9s ease-out}
+@keyframes ping{from{opacity:.8;scale:.82}to{opacity:0;scale:1.22}}
+#char{transition:opacity .3s,scale .16s var(--ease)}
+#char.press{scale:.95}
+.time.low{color:#fff;animation:low 1s ease-in-out infinite}
+@keyframes low{50%{opacity:.5}}
+#pickBub{translate:0 6px;transition:opacity .4s,translate .45s var(--ease)}
+#stage.picking #pickBub{translate:0 0}
+#toast{translate:0 6px;transition:opacity .3s,translate .3s var(--ease)}
+#toast.on{translate:0 0}
+.tw{display:inline-block;animation:twIn .5s var(--ease) both}
+@keyframes twIn{from{opacity:0;filter:blur(4px);translate:0 4px}}
+#s-topic.rev #newBub{animation:bubIn .45s var(--ease) .35s both}
+#s-topic.rev #fsBub{animation:bubIn .45s var(--ease) .5s both}
+@keyframes bubIn{from{opacity:0;translate:0 6px}}
+#cdBub.in,#cdNext.in{animation:cdIn .3s var(--ease)}
+@keyframes cdIn{from{opacity:0;scale:.9}}
+.wig,.scr.on.wig{animation:wig .3s ease-in-out}
+@keyframes wig{25%{translate:-3px 0}75%{translate:3px 0}}
+.tile.in{animation:tileIn .22s ease-out}
+@keyframes tileIn{from{opacity:.35}}
+</style>
+<i id="ping"></i>
 <!-- S00a · Splash · Logo → S00b · Splash · Glow → A00 (안개는 아래 공통 BG · White fog 레이어) -->
 <style>
 #splash{position:absolute;left:0;top:0;width:402px;height:100%;background:#000;z-index:29;transition:opacity .7s ease}
@@ -348,6 +386,8 @@ const ROUND_DEFAULT = 30;
 
 const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
+const buzz = p => { try { navigator.vibrate && navigator.vibrate(p); } catch (e) {} };
+const replay = (e, c) => { e.classList.remove(c); void e.offsetWidth; e.classList.add(c); };
 const el = (t, c, txt) => { const e = document.createElement(t); if (c) e.className = c; if (txt != null) e.textContent = txt; return e; };
 const str = (v, n) => typeof v === "string" ? v.slice(0, n) : "";
 const IN_ARTIFACT = !!(window.claude && window.claude.use);
@@ -425,6 +465,7 @@ function setMode(m) {
   mode = m;
   $("#tHost").setAttribute("aria-pressed", String(m === "host"));
   $("#tJoin").setAttribute("aria-pressed", String(m === "join"));
+  $("#tog").classList.toggle("j", m === "join");
   $("#bStart").textContent = m === "host" ? "Flip to start a round" : "Join a party";
 }
 $("#tHost").onclick = () => setMode("host");
@@ -437,11 +478,13 @@ $("#bStart").onclick = () => mode === "host" ? openHost() : openJoin("");
 /* tiles (A00b Members 행 좌표·회전 그대로) */
 const TILE = [[61.7, 0, 6], [124.3, 6.8, -4], [197.8, 1.9, 3], [260.7, 8.4, -6]];
 function tiles(box, top, chars) {
+  const prev = +(box.dataset.n || 0); box.dataset.n = chars.length;
   box.textContent = "";
   TILE.forEach(([x, dy, r], i) => {
     const ch = chars[i] || "";
     const t = el("span", "tile" + (ch ? "" : " e"), ch ? ch.toUpperCase() : "");
     t.style.left = x + "px"; t.style.top = (top + dy) + "px"; t.style.transform = `rotate(${r}deg)`;
+    if (ch && i >= prev) t.classList.add("in");
     box.append(t);
   });
 }
@@ -484,6 +527,7 @@ function openJoin(code) {
   $("#jCode").value = (code || "").toUpperCase();
   $("#jName").value = S.name || savedName();
   $("#jErr").textContent = ""; $("#jErr").classList.remove("err");
+  $("#jTiles").dataset.n = $("#jCode").value.length;
   tiles($("#jTiles"), 163, $("#jCode").value.split(""));
   sheet("#shJoin");
   setTimeout(() => $("#jCode").focus(), 350);
@@ -594,6 +638,7 @@ function flip() {
   if (S.role === "member") return;
   if (!S.role) { S.role = "host"; S.code = S.code || makeCode(); }
   if (S.phase === "listen") return endRound();            // 시간이 남아도 Flip하면 바로 떨어짐
+  if (S.phase === "idle" || S.phase === "topic") buzz(25);
   if (S.phase === "settle" || S.phase === "pick" || S.phase === "count") return;
   if (S.phase === "topic") {                                  // D06 카운트다운 후 다음 라운드
     if (S.topic) S.hist.push(S.topic);
@@ -608,14 +653,22 @@ function flip() {
   }
   S.topic = ""; startRound();
 }
+let shaking = false;
 function shake() {
-  if (S.role === "member" || S.phase !== "topic") return;
-  const ex = S.picked.slice();
-  S.words = shuffle(S.words); S.phase = "settle"; push(); settle();
-  setTimeout(() => pick(ex), 2300);
+  if (S.role === "member" || S.phase !== "topic" || shaking) return;
+  shaking = true; buzz([18, 40, 18]);
+  replay($("#s-topic"), "wig"); replay($("#pile"), "wig");
+  setTimeout(() => {                                        // 살짝 흔들린 뒤 단어가 다시 떨어짐
+    shaking = false; $("#s-topic").classList.remove("wig");
+    if (S.phase !== "topic") return;
+    const ex = S.picked.slice();
+    S.words = shuffle(S.words); S.phase = "settle"; push(); settle();
+    setTimeout(() => pick(ex), 2300);
+  }, 300);
 }
 function endRound() {
   if (S.role === "member" || S.phase !== "listen") return;
+  buzz([30, 60, 30]);
   S.words = pileWords(roundLines().map(l => l.t).join(" "));
   S.phase = "settle"; push(); render("listen");
   setTimeout(() => pick([]), 2600);
@@ -644,7 +697,8 @@ function addMine(t) {
   lines.set("me:" + l.i, { name: S.name || "You", t, r: S.round, at: l.at, me: true });
   push(); drawFeed();
 }
-let partial = "";
+let partial = "", seen = new Set(), partWas = 0, pingAt = 0;
+function ping() { const n = Date.now(); if (n - pingAt < 700) return; pingAt = n; replay($("#ping"), "go"); }
 function drawFeed(hint) {
   if (S.screen !== "listen") return;
   const f = $("#feed"); f.textContent = "";
@@ -655,9 +709,11 @@ function drawFeed(hint) {
     const p = el("p", i === ls.length - 1 && !partial ? "now" : (i < ls.length - 3 ? "o2" : ""));
     if (l.name !== prev && !l.me) { p.append(el("u", "", l.name), document.createTextNode(", " + l.t)); }
     else p.textContent = l.t;
+    const key = l.at + "|" + l.t;
+    if (!seen.has(key)) { seen.add(key); if (!(l.me && Date.now() - partWas < 1500)) p.classList.add("in"); ping(); }
     prev = l.name; f.append(p);
   });
-  if (partial) f.append(el("p", "now", partial));
+  if (partial) { const pp = el("p", "now", partial); if (Date.now() - partWas > 1500) pp.classList.add("in"); f.append(pp); partWas = Date.now(); ping(); }
   f.scrollTop = f.scrollHeight;
 }
 $("#bType").onclick = () => { $("#typeBox").classList.toggle("on"); if ($("#typeBox").classList.contains("on")) $("#say").focus(); };
@@ -668,6 +724,7 @@ function tick() {
   if (S.phase !== "listen" || S.screen !== "listen") return;
   const left = Math.max(0, S.endsAt - Date.now());
   $("#lTime").textContent = fmt(Math.ceil(left / 1000));
+  $("#lTime").classList.toggle("low", left > 0 && left <= 5000);
   if (left <= 0) endRound();
 }
 setInterval(tick, 250);
@@ -711,6 +768,8 @@ function stopMic() {
   if (dict && listening) dict.stop().catch(() => {});
   if (rec) { try { rec.stop(); } catch (e) {} }
 }
+$("#bMic").addEventListener("pointerdown", () => $("#char").classList.add("press"));
+["pointerup", "pointerleave", "pointercancel"].forEach(t => $("#bMic").addEventListener(t, () => $("#char").classList.remove("press")));
 $("#bMic").onclick = () => { if (S.phase !== "listen") return toast("Waiting for the host to flip the lamp."); listening ? stopMic() : startMic(); };
 
 /* ---------- settled words: D05 슬롯 76개 (x, y, Figma 회전, 레이어) ---------- */
@@ -853,7 +912,13 @@ function drawTopic() {
   $("#char").hidden = false; $("#char").className = "bot"; $("#char").src = CH.topic;
   if (!keepPile) buildRestingPile();
   $("#pile").className = "p05"; placeUp("p05");
-  $("#tSub").textContent = S.topic;
+  const tp = $("#tSub"), tsec = $("#s-topic");
+  if (tp.dataset.t !== S.topic) {                           // 새 주제: 단어가 하나씩 또렷해짐
+    tp.dataset.t = S.topic; tp.textContent = "";
+    let k = 0;
+    S.topic.split(/(\s+)/).forEach(w => { if (!w) return; if (/^\s+$/.test(w)) return tp.append(w); const sp = el("span", "tw", w); sp.style.animationDelay = (k++ * 45) + "ms"; tp.append(sp); });
+    replay(tsec, "rev"); if (S.topic) buzz(15);
+  }
   $("#bFlip").textContent = "Flip to start round " + (S.round + 1);
   const t = $("#s-topic"); t.classList.remove("cd", "go"); t.classList.toggle("member", S.role === "member");
   $("#tTime").textContent = "00:00";
@@ -872,10 +937,12 @@ function drawCount() {
     cb.textContent = String(S.cd); cb.style.left = "175.86px"; cb.style.width = "50.02px";
     nx.textContent = S.cd > 1 ? String(S.cd - 1) : "";
     nx.style.visibility = S.cd > 1 ? "visible" : "hidden";
+    replay(cb, "in"); replay(nx, "in"); buzz(10);
     $("#tTime").textContent = "00:00";
   } else {
     t.classList.add("go");
     cb.textContent = "Start !"; cb.style.left = "160.36px"; cb.style.width = "81.02px";
+    replay(cb, "in"); buzz(25);
     $("#tTime").textContent = "00:01";
     $("#pile").textContent = "";
   }
