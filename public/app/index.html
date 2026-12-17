@@ -20,6 +20,18 @@ button,input{font:inherit;color:inherit;background:none;border:0;outline:0}
 button{cursor:pointer}
 button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 #wrap{position:fixed;inset:0;display:flex;align-items:center;justify-content:center}
+/* 폰이 아닌 화면(노트북·아이패드)에서는 Figma 'Device · iPhone · Body' 목업 안에 앱을 보여줌 (Figma 255px 목업을 402px 화면 기준으로 ×1.667) */
+#device{position:relative;flex:none}
+#device>.hw,#bezel,#island{display:none}
+html.mock #device{width:425px;height:896.67px;border-radius:51.67px;transform-origin:center center;background:linear-gradient(90deg,#48484e 0%,#1e1e21 50%,#404046 100%);box-shadow:inset 0 0 0 1.67px rgba(255,255,255,.22),0 40px 80px rgba(0,0,0,.35)}
+html.mock #bezel{display:block;position:absolute;inset:2.5px;border-radius:49.17px;background:#050508}
+html.mock #device>.hw{display:block;position:absolute;left:-3.67px;width:4px;border-radius:2px;background:linear-gradient(180deg,#3c3c42,#1c1c1f)}
+html.mock #device>.hw.r{left:auto;right:-3.67px}
+html.mock #stage{position:absolute;left:11.67px;top:11.67px;border-radius:40px;transform:none!important}
+html.mock #island{display:block;position:absolute;left:150px;top:23.33px;width:125px;height:36.67px;border-radius:18.33px;background:#000;z-index:40;pointer-events:none}
+html.mock #island b{position:absolute;left:100px;top:11.67px;width:13.33px;height:13.33px;border-radius:50%;background:radial-gradient(circle,#293359,#08080d)}
+html.mock{background:#030A2A}
+
 #stage{--dtop:0px;--dy:0px;--dm:0px;--dt:0px;--dh:0px;--fh:330px;position:relative;width:402px;height:874px;flex:none;overflow:hidden;background:#030A2A;transform-origin:center center}
 .ab{position:absolute}
 .full{position:absolute;left:0;top:0;width:402px;height:874px;pointer-events:none}
@@ -28,7 +40,7 @@ button:focus-visible{outline:2px solid var(--glow);outline-offset:2px}
 </head>
 <body>
 <i id="safe" style="position:fixed;top:0;left:0;width:0;height:env(safe-area-inset-top);visibility:hidden"></i>
-<div id="wrap"><div id="stage">
+<div id="wrap"><div id="device"><i class="hw" style="top:160px;height:33.3px"></i><i class="hw" style="top:220px;height:60px"></i><i class="hw" style="top:293.3px;height:60px"></i><i class="hw r" style="top:250px;height:96.7px"></i><i class="hw r" style="top:550px;height:56.7px"></i><i id="bezel"></i><i id="island"><b></b></i><div id="stage">
 
 <!-- BG · Floor glow (Figma 레이어를 그대로 내보낸 이미지) -->
 <img class="full" src="floor.webp" alt="" style="z-index:1;top:var(--dy)">
@@ -374,7 +386,7 @@ button:active{scale:.97}
 <style>#fade{position:absolute;left:0;bottom:0;width:402px;height:36px;z-index:31;pointer-events:none;background:linear-gradient(180deg,rgba(255,255,255,0),#fff);display:none}html.phone #fade{display:block}</style>
 <i id="fade"></i>
 
-</div></div>
+</div></div></div>
 
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
 <script>
@@ -402,13 +414,19 @@ const stage = $("#stage");
 function fit() {
   const vw = innerWidth, vh = innerHeight;
   let s = vw / 402, H = vh / s;
-  const phone = H >= 620;
-  if (!phone) { s = Math.min(vh / 874, vw / 402); H = 874; }   // 노트북·가로 화면: Figma 크기 그대로
+  // 폰(터치 + 작은 화면)에서만 화면 가득. 노트북·아이패드·데스크톱은 아이폰 목업 안에 Figma 크기 그대로
+  const small = Math.min(screen.width, screen.height) < 600 && matchMedia("(pointer: coarse)").matches;
+  const phone = small && H >= 560;
+  const dev = $("#device");
+  if (!phone) { s = Math.min((vh - 48) / 896.67, (vw - 48) / 425); H = 874; dev.style.transform = `scale(${s})`; }
+  else dev.style.transform = "";
   document.documentElement.classList.toggle("phone", phone);
+  document.documentElement.classList.toggle("mock", !phone);
   const dy = H - 874;
-  // Figma의 상태 표시줄(62px) 자리를 비우지 않고 위쪽 요소를 올림: 로고 위 여백 = 기기 안전 영역 + 24px
+  // 폰: Figma의 상태 표시줄(62px) 자리를 비우지 않고 위쪽 요소를 올림 (로고 위 여백 = 기기 안전 영역 + 24px)
+  // 목업: Dynamic Island 아래로 Figma 위치 그대로
   const safeTop = ($("#safe").getBoundingClientRect().height || 0) / s;
-  const dtop = safeTop + 24 - 85.8;
+  const dtop = phone ? safeTop + 24 - 85.8 : 0;
   const ex = dy - dtop;                       // 위로 올린 만큼 생긴 여유
   const set = (k, v) => stage.style.setProperty(k, v + "px");
   stage.style.height = H + "px";
