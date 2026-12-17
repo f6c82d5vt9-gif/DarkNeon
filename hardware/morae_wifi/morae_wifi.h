@@ -92,9 +92,16 @@ static void moraeTask(void*) {
   http.setReuse(true);           // 연결을 유지해서 두 번째 신호부터 빨라짐
   http.setTimeout(4000);
   bool was = false;
-  uint32_t lastPoll = 0;
+  uint32_t lastPoll = 0, lastWhy = 0;
   for (;;) {
     bool on = WiFi.status() == WL_CONNECTED;
+    if (!on && millis() - lastWhy >= 5000) {                 // 연결 안 될 때 5초마다 이유를 알려줌
+      lastWhy = millis();
+      wl_status_t st = WiFi.status();
+      if (st == WL_NO_SSID_AVAIL) moraeLog(String("wifi: can't find \"") + WIFI_SSID + "\". check the name, hotspot on, 2.4GHz / Maximize Compatibility");
+      else if (st == WL_CONNECT_FAILED) moraeLog("wifi: connection refused. check the password");
+      else moraeLog(String("wifi: still connecting to \"") + WIFI_SSID + "\" (status " + (int)st + ")");
+    }
     if (on != was) {
       was = on;
       if (on) moraeLog(String("wifi: online ") + WiFi.localIP().toString()); else moraeLog("wifi: offline, retrying");
@@ -109,6 +116,8 @@ static void moraeTask(void*) {
 }
 
 inline void moraeWifiBegin() {
+  if (!strlen(WIFI_SSID)) moraeLog("wifi: WIFI_SSID is empty. fill it in morae_wifi.h and upload again");
+  else moraeLog(String("wifi: connecting to \"") + WIFI_SSID + "\"");
   WiFi.mode(WIFI_STA);
   WiFi.setAutoReconnect(true);
   WiFi.begin(WIFI_SSID, WIFI_PASS);
