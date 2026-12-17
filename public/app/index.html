@@ -384,7 +384,7 @@ const ARTIFACT_URL = "https://claude.ai/artifact/VMX6mwD3ESoHxuxwjtjAo7";
 // GitHub Pages: Supabase 주소와 anon key(공개용 키)를 넣으면 파티 공유, Hourlight 조명, 밝기 명령이 켜져요.
 // Hourlight Wi-Fi 연결도 여기 두 값으로 켜져요 (hardware/supabase_setup.sql을 먼저 실행).
 // AI API 키는 여기에 넣지 마세요. Supabase Edge Function 비밀값에만 넣어요.
-const CFG = { supabaseUrl: "", supabaseAnonKey: "", pickupFunction: "pickup", lampId: "nemo01" };
+const CFG = { supabaseUrl: "https://jvfscllujaoauoaxzavw.supabase.co", supabaseAnonKey: "sb_publishable_hWKvjtN7KzJBE60meLa-_Q_q3hQBQiL", pickupFunction: "pickup", lampId: "nemo01" };   // publishable 키는 공개용
 const ROUND_DEFAULT = 30;
 
 const $ = s => document.querySelector(s);
@@ -580,7 +580,7 @@ async function connect() {
 let sbP = null;
 function supa() {
   if (!CFG.supabaseUrl || !CFG.supabaseAnonKey) return Promise.resolve(null);
-  if (!sbP) sbP = new Promise(res => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"; s.onload = () => res(window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey)); s.onerror = () => res(null); document.head.append(s); });
+  if (!sbP) sbP = new Promise(res => { const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"; s.onload = () => res(window.supabase.createClient(CFG.supabaseUrl, CFG.supabaseAnonKey)); s.onerror = () => res(null); document.head.append(s); });
   return sbP;
 }
 let pushT = 0;
@@ -1003,21 +1003,10 @@ function demo() {
 }
 
 /* ---------- Hourlight Wi-Fi: ESP32가 Supabase lamp_events에 flip / shake / time_up을 올림 (아이패드·아이폰도 됨) ---------- */
-/* (예전 방식) lamp_state 자세 변화 = Flip, 짧은 시간에 두 번 = Shake */
 let wifiSeen = false;
 supa().then(sb => {
   if (!sb) return;
-  let last = null, pend = 0;
-  const onPosture = p => {
-    if (last === null) { last = p; return; }
-    if (p === last) return;
-    last = p;
-    if (pend) { clearTimeout(pend); pend = 0; shake(); return; }
-    pend = setTimeout(() => { pend = 0; if (S.screen === "intro" && !S.role) { S.role = "host"; S.code = makeCode(); S.name = S.name || savedName() || "Host"; } flip(); }, 1800);
-  };
-  sb.from("lamp_state").select("posture").eq("lamp_id", CFG.lampId).maybeSingle().then(({ data }) => { if (data) last = data.posture; });
   sb.channel("morae-lamp-" + CFG.lampId)
-    .on("postgres_changes", { event: "*", schema: "public", table: "lamp_state", filter: "lamp_id=eq." + CFG.lampId }, p => { if (usbReader) return; if (p.new && p.new.posture) onPosture(p.new.posture); if (p.new && typeof p.new.brightness === "number") S.bright = p.new.brightness; })
     .on("postgres_changes", { event: "INSERT", schema: "public", table: "lamp_events", filter: "lamp_id=eq." + CFG.lampId }, p => {
       if (usbReader) return;                                   // USB로 연결돼 있으면 같은 신호가 두 번 오지 않게 Wi-Fi 신호는 무시
       const t = p.new && p.new.type;

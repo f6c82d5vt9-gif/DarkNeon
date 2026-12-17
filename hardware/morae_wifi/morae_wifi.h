@@ -23,8 +23,8 @@
 // ===== 여기만 채우세요 =====
 #define WIFI_SSID      ""        // 와이파이 이름 (2.4GHz만 됨)
 #define WIFI_PASS      ""        // 와이파이 비밀번호
-#define SUPABASE_URL   ""        // 예: https://abcdefgh.supabase.co  (끝에 / 없이)
-#define SUPABASE_ANON  ""        // Settings → API 의 anon public 키. service_role 키는 절대 넣지 마세요
+#define SUPABASE_URL   "https://jvfscllujaoauoaxzavw.supabase.co"
+#define SUPABASE_ANON  "sb_publishable_hWKvjtN7KzJBE60meLa-_Q_q3hQBQiL"   // 공개용 Publishable 키. secret 키는 절대 넣지 마세요
 #define LAMP_ID        "nemo01"  // 앱의 lampId와 같아야 해요
 // ==========================
 
@@ -45,8 +45,7 @@ static MoraeBrightFn moraeBrightFn = nullptr;
 inline void moraeOnBrightness(MoraeBrightFn f) { moraeBrightFn = f; }
 
 static void moraeHeaders(HTTPClient& http) {
-  http.addHeader("apikey", SUPABASE_ANON);
-  http.addHeader("Authorization", String("Bearer ") + SUPABASE_ANON);
+  http.addHeader("apikey", SUPABASE_ANON);       // sb_publishable_ 키는 apikey 헤더에만 넣음
 }
 
 static bool moraeWaitWifi(uint32_t ms) {
