@@ -92,9 +92,25 @@ static void moraeTask(void*) {
   http.setReuse(true);           // 연결을 유지해서 두 번째 신호부터 빨라짐
   http.setTimeout(4000);
   bool was = false;
-  uint32_t lastPoll = 0, lastWhy = 0;
+  uint32_t lastPoll = 0, lastWhy = 0, lastScan = 0;
   for (;;) {
     bool on = WiFi.status() == WL_CONNECTED;
+    if (!on && millis() > 12000 && (lastScan == 0 || millis() - lastScan >= 30000)) {   // 12초 넘게 안 붙으면 주변 와이파이 목록을 보여줌
+      lastScan = millis();
+      WiFi.disconnect();
+      int n = WiFi.scanNetworks();
+      moraeLog(String("wifi: nearby networks (") + n + "). ESP32 sees only 2.4GHz:");
+      bool found = false;
+      for (int k = 0; k < n; k++) {
+        String name = WiFi.SSID(k);
+        if (name == WIFI_SSID) found = true;
+        moraeLog(String("wifi:   [") + name + "]  signal " + WiFi.RSSI(k) + "  ch " + WiFi.channel(k));
+      }
+      WiFi.scanDelete();
+      moraeLog(found ? String("wifi: found [") + WIFI_SSID + "]. if it still fails, the password is wrong"
+                     : String("wifi: [") + WIFI_SSID + "] is not in the list. check the exact name or 2.4GHz / Maximize Compatibility");
+      WiFi.begin(WIFI_SSID, WIFI_PASS);
+    }
     if (!on && millis() - lastWhy >= 5000) {                 // 연결 안 될 때 5초마다 이유를 알려줌
       lastWhy = millis();
       wl_status_t st = WiFi.status();
