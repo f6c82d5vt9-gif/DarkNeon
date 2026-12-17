@@ -179,6 +179,12 @@ bool readBytes(byte r,byte n){
   if(Wire.endTransmission(false)!=0) return false;
   return Wire.requestFrom(addr,n)==n;
 }
+bool mpuInit(){                    // 센서 찾고 설정. 실패하면 false
+  for(addr=0x68;addr<=0x69;addr++){
+    if(readBytes(0x75,1) && Wire.read()==0x68) break;
+  }
+  return addr<=0x69 && regWrite(0x6B,1) && regWrite(0x1C,8) && regWrite(0x1A,3);
+}
 float axis(){
   uint16_t hi=Wire.read();
   return (int16_t)((hi<<8)|Wire.read())/8192.0f;
@@ -189,11 +195,9 @@ void setup(){
   moraeWifiBegin();                 // Wi-Fi 연결 시작 (아이패드·아이폰용)
   Wire.begin(32,33,100000); // SDA = 32, SCL = 33
   delay(200);
-  for(addr=0x68;addr<=0x69;addr++){
-    if(readBytes(0x75,1) && Wire.read()==0x68) break;
-  }
-  if(addr>0x69 || !regWrite(0x6B,1) || !regWrite(0x1C,8) || !regWrite(0x1A,3)){
-    Serial.println(F("MPU6050 ERROR")); while(true) delay(100);
+  while(!mpuInit()){                // 센서가 안 잡히면 멈추지 않고 0.5초마다 다시 찾음
+    Serial.println(F("MPU6050 ERROR - check SDA 32 / SCL 33 / 3V3 / GND"));
+    delay(500);
   }
   delay(150); Serial.println(F("Place flat"));
 }
@@ -233,9 +237,13 @@ void stepMotion(unsigned long t,float x,float y,float z){
   analogWrite(lamp,level);
 }
 void loop(){
-  if(!readBytes(0x3B,6)){
-    analogWrite(lamp,0); Serial.println(F("Sensor disconnected - reset"));
-    while(true) delay(100);
+  if(!readBytes(0x3B,6)){            // 센서가 잠깐 끊기면 멈추지 않고 다시 연결
+    analogWrite(lamp,0);
+    Serial.println(F("sensor: lost, reconnecting"));
+    Wire.end(); delay(50); Wire.begin(32,33,100000); delay(50);
+    if(mpuInit()){ Serial.println(F("sensor: back")); candidate=face; since=millis(); }
+    delay(300);
+    return;
   }
   float x=axis(); float y=axis(); float z=axis();
   stepMotion(millis(),x,y,z);
