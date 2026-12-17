@@ -382,6 +382,7 @@ button:active{scale:.97}
 /* ---------- config ---------- */
 const ARTIFACT_URL = "https://claude.ai/artifact/VMX6mwD3ESoHxuxwjtjAo7";
 // GitHub Pages: Supabase 주소와 anon key(공개용 키)를 넣으면 파티 공유, Hourlight 조명, 밝기 명령이 켜져요.
+// Hourlight Wi-Fi 연결도 여기 두 값으로 켜져요 (hardware/supabase_setup.sql을 먼저 실행).
 // AI API 키는 여기에 넣지 마세요. Supabase Edge Function 비밀값에만 넣어요.
 const CFG = { supabaseUrl: "", supabaseAnonKey: "", pickupFunction: "pickup", lampId: "nemo01" };
 const ROUND_DEFAULT = 30;
@@ -1001,7 +1002,9 @@ function demo() {
   drawFeed();
 }
 
-/* ---------- Hourlight: lamp_state 자세 변화 = Flip, 짧은 시간에 두 번 = Shake ---------- */
+/* ---------- Hourlight Wi-Fi: ESP32가 Supabase lamp_events에 flip / shake / time_up을 올림 (아이패드·아이폰도 됨) ---------- */
+/* (예전 방식) lamp_state 자세 변화 = Flip, 짧은 시간에 두 번 = Shake */
+let wifiSeen = false;
 supa().then(sb => {
   if (!sb) return;
   let last = null, pend = 0;
@@ -1015,8 +1018,15 @@ supa().then(sb => {
   sb.from("lamp_state").select("posture").eq("lamp_id", CFG.lampId).maybeSingle().then(({ data }) => { if (data) last = data.posture; });
   sb.channel("morae-lamp-" + CFG.lampId)
     .on("postgres_changes", { event: "*", schema: "public", table: "lamp_state", filter: "lamp_id=eq." + CFG.lampId }, p => { if (usbReader) return; if (p.new && p.new.posture) onPosture(p.new.posture); if (p.new && typeof p.new.brightness === "number") S.bright = p.new.brightness; })
-    .on("postgres_changes", { event: "INSERT", schema: "public", table: "lamp_events", filter: "lamp_id=eq." + CFG.lampId }, p => { if (usbReader) return; const t = p.new && p.new.type; if (t === "flip") flip(); if (t === "shake") shake(); })
-    .subscribe(s => { if (s === "SUBSCRIBED") lampState = "Hourlight connected. Flip or shake the lamp."; });
+    .on("postgres_changes", { event: "INSERT", schema: "public", table: "lamp_events", filter: "lamp_id=eq." + CFG.lampId }, p => {
+      if (usbReader) return;                                   // USB로 연결돼 있으면 같은 신호가 두 번 오지 않게 Wi-Fi 신호는 무시
+      const t = p.new && p.new.type;
+      if (!["flip", "shake", "time_up"].includes(t)) return;
+      if (p.new.created_at && Date.now() - Date.parse(p.new.created_at) > 8000) return;   // 늦게 도착한 오래된 신호는 버림
+      if (!wifiSeen) { wifiSeen = true; lampState = "Hourlight connected over Wi-Fi. Flip or shake the lamp."; toast("Hourlight connected over Wi-Fi"); }
+      receiveLamp(t);
+    })
+    .subscribe(s => { if (s === "SUBSCRIBED") lampState = "Waiting for Hourlight over Wi-Fi. Flip the lamp to start."; });
 });
 
 /* ---------- Hourlight USB (Web Serial, 115200, 30초 펌웨어): flip / time_up / shake ---------- */
